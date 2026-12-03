@@ -1,0 +1,3537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REKAP NILAI RAPOR PAI KELAS 1–6 | Aplikasi Pengolahan Nilai SD</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SheetJS (XLSX) untuk Template, Impor, dan Unduh Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- html2canvas untuk Unduh JPG & PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- jsPDF untuk Unduh PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- JSZip untuk membangun dokumen Microsoft Word (.docx) OOXML asli dengan gambar TTD -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    :root {
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --emerald-grad: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
+      --royal-grad: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+      --gold-grad: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      --coral-grad: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #e11d48 100%);
+      --violet-grad: linear-gradient(135deg, #a855f7 0%, #7c3aed 55%, #6d28d9 100%);
+      --teal-grad: linear-gradient(135deg, #14b8a6 0%, #0d9488 55%, #0f766e 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background:
+        radial-gradient(circle at 10% 14%, #dbeafe 0%, transparent 38%),
+        radial-gradient(circle at 90% 10%, #fef3c7 0%, transparent 40%),
+        radial-gradient(circle at 84% 86%, #d1fae5 0%, transparent 42%),
+        radial-gradient(circle at 14% 88%, #ede9fe 0%, transparent 40%),
+        #f4f7fb;
+      color: #1e293b;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 3D Pixar / Claymorphic Luxury Cards */
+    .pixar-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 250, 252, 0.93) 100%);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 20px 42px -12px rgba(15, 23, 42, 0.12),
+        0 8px 18px -6px rgba(15, 23, 42, 0.06),
+        inset 0 4px 10px rgba(255, 255, 255, 1),
+        inset 0 -6px 14px rgba(148, 163, 184, 0.15);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+
+    .pixar-card-hover:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow:
+        0 28px 52px -12px rgba(15, 23, 42, 0.18),
+        0 12px 24px -6px rgba(16, 185, 129, 0.14),
+        inset 0 4px 12px rgba(255, 255, 255, 1),
+        inset 0 -6px 14px rgba(148, 163, 184, 0.18);
+    }
+
+    /* 3D Tactile Pixar Buttons */
+    .btn-3d {
+      position: relative;
+      border-radius: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+    .btn-3d:active {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #065f46, 0 12px 22px rgba(5, 150, 105, 0.30), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+    .btn-emerald:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn-emerald:active { box-shadow: 0 2px 0 #065f46; transform: translateY(4px); }
+
+    .btn-teal {
+      background: var(--teal-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #115e59, 0 12px 22px rgba(13, 148, 136, 0.30), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+    .btn-teal:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn-teal:active { box-shadow: 0 2px 0 #115e59; transform: translateY(4px); }
+
+    .btn-royal {
+      background: var(--royal-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #1e40af, 0 12px 22px rgba(37, 99, 235, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+    .btn-royal:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn-royal:active { box-shadow: 0 2px 0 #1e40af; transform: translateY(4px); }
+
+    .btn-gold {
+      background: var(--gold-grad);
+      color: #1e1b08;
+      box-shadow: 0 6px 0 #b45309, 0 12px 22px rgba(245, 158, 11, 0.30), inset 0 2px 5px rgba(255, 255, 255, 0.65);
+    }
+    .btn-gold:hover { filter: brightness(1.04); transform: translateY(-2px); }
+    .btn-gold:active { box-shadow: 0 2px 0 #b45309; transform: translateY(4px); }
+
+    .btn-coral {
+      background: var(--coral-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #9f1239, 0 12px 22px rgba(225, 29, 72, 0.26), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+    .btn-coral:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn-coral:active { box-shadow: 0 2px 0 #9f1239; transform: translateY(4px); }
+
+    .btn-violet {
+      background: var(--violet-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #5b21b6, 0 12px 22px rgba(124, 58, 237, 0.26), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+    .btn-violet:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .btn-violet:active { box-shadow: 0 2px 0 #5b21b6; transform: translateY(4px); }
+
+    .btn-slate {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      color: #334155;
+      box-shadow: 0 5px 0 #94a3b8, 0 10px 18px rgba(15, 23, 42, 0.10), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+    .btn-slate:hover { filter: brightness(1.02); transform: translateY(-2px); }
+    .btn-slate:active { box-shadow: 0 2px 0 #94a3b8; transform: translateY(3px); }
+
+    /* 3D Glossy Input Fields */
+    .pixar-input {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: inset 0 3px 6px rgba(15, 23, 42, 0.06), 0 2px 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.2s ease;
+    }
+    .pixar-input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18), inset 0 2px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Sticky Columns in Grade Table */
+    .table-scroll-wrap {
+      overflow-x: auto;
+      border-radius: 20px;
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .sticky-col-1 {
+      position: sticky;
+      left: 0;
+      z-index: 20;
+    }
+    .sticky-col-2 {
+      position: sticky;
+      left: 56px;
+      z-index: 20;
+      box-shadow: 4px 0 10px -4px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #10b981, #3b82f6); border-radius: 999px; }
+
+    /* Signature Canvas */
+    .sig-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    /* Single-Page Auto-Fit Official Paper Sheet */
+    #preview-zoom-stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      overflow-x: auto;
+      padding: 12px 8px 36px 8px;
+    }
+
+    #preview-zoom-wrapper {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    .paper-sheet {
+      background: #ffffff;
+      color: #000000;
+      font-family: 'Times New Roman', Times, serif;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.22);
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .paper-sheet table.rapor-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #000000;
+      table-layout: auto;
+    }
+    .paper-sheet table.rapor-table th,
+    .paper-sheet table.rapor-table td {
+      border: 1px solid #0f172a;
+      word-wrap: break-word;
+      line-height: 1.18;
+    }
+    .paper-sheet table.rapor-table th {
+      background-color: #d1fae5 !important;
+      font-weight: bold;
+      text-align: center;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Print Media Query — Guaranteed Single Full Page */
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #print-sheets-container,
+      #print-sheets-container * {
+        visibility: visible !important;
+      }
+      #preview-zoom-stage {
+        position: fixed !important;
+        inset: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      #preview-zoom-wrapper {
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
+      }
+      #print-sheets-container {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .paper-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+    }
+  </style>
+  <style id="dynamicPrintPageStyle"></style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (Tampil setelah lolos sandi di Beranda)            -->
+  <!-- ===================================================================== -->
+  <header id="top-navbar" class="hidden sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+    <div class="max-w-7xl mx-auto pixar-card px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-emerald-100">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30">
+          <i class="fa-solid fa-book-quran text-xl"></i>
+        </div>
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight">RAPOR PAI SD (1–6)</div>
+          <div id="nav-subtitle" class="text-xs font-semibold text-emerald-700">Sistem Pengolahan Nilai</div>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-2">
+        <button onclick="goToHomeLocked()" class="btn-3d btn-slate px-3.5 py-2 text-xs sm:text-sm" title="Kembali ke Beranda (Kunci Ulang Sandi)">
+          <i class="fa-solid fa-house text-emerald-600"></i>
+          <span>BERANDA</span>
+        </button>
+
+        <button onclick="navigateTo('identity')" id="nav-btn-identity" class="btn-3d btn-royal px-3.5 py-2 text-xs sm:text-sm">
+          <i class="fa-solid fa-id-card"></i>
+          <span>IDENTITAS</span>
+        </button>
+
+        <button onclick="navigateTo('classes')" id="nav-btn-classes" class="btn-3d btn-violet px-3.5 py-2 text-xs sm:text-sm">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>PILIH KELAS</span>
+        </button>
+
+        <button onclick="goBackPage()" id="nav-btn-back" class="btn-3d btn-slate px-3.5 py-2 text-xs sm:text-sm">
+          <i class="fa-solid fa-arrow-left text-slate-700"></i>
+          <span>KEMBALI</span>
+        </button>
+
+        <button onclick="manualSaveCurrent()" id="nav-btn-save" class="hidden btn-3d btn-emerald px-3.5 py-2 text-xs sm:text-sm">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>SIMPAN DATA</span>
+        </button>
+
+        <button onclick="openPreviewPage()" id="nav-btn-preview" class="hidden btn-3d btn-gold px-3.5 py-2 text-xs sm:text-sm">
+          <i class="fa-solid fa-eye"></i>
+          <span>PRATINJAU</span>
+        </button>
+
+        <div class="relative inline-block">
+          <button onclick="toggleDataMenu()" class="btn-3d btn-slate px-3 py-2 text-xs sm:text-sm" title="Cadangkan, Pulihkan, atau Reset Data">
+            <i class="fa-solid fa-database text-amber-600"></i>
+            <span class="hidden md:inline">DATA</span>
+            <i class="fa-solid fa-caret-down text-xs"></i>
+          </button>
+          <div id="data-dropdown" class="hidden absolute right-0 mt-2 w-60 pixar-card p-2.5 z-50 border border-slate-200 shadow-2xl">
+            <button onclick="backupAllData(); toggleDataMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-slate-700 font-semibold text-xs flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-download text-emerald-600 w-4"></i> Backup Semua Data (.JSON)
+            </button>
+            <button onclick="triggerRestoreData(); toggleDataMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 text-slate-700 font-semibold text-xs flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-upload text-blue-600 w-4"></i> Restore Data (.JSON)
+            </button>
+            <hr class="my-1.5 border-slate-200" />
+            <button onclick="confirmGlobalReset(); toggleDataMenu();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-rose-50 text-rose-600 font-bold text-xs flex items-center gap-2.5 transition">
+              <i class="fa-solid fa-rotate-left text-rose-600 w-4"></i> Reset Semua Data Aplikasi
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="restore-file-input" accept=".json" class="hidden" onchange="handleRestoreFile(event)" />
+  <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelImport(event)" />
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: HALAMAN PEMBUKA (BERANDA)                                     -->
+  <!-- ===================================================================== -->
+  <section id="page-home" class="min-h-screen flex flex-col justify-between p-4 sm:p-8 relative">
+    <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 z-10">
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-white shadow-md">
+        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs sm:text-sm font-bold text-slate-700">Kurikulum Merdeka SD Kelas 1-6</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="confirmGlobalReset()" class="btn-3d btn-gold px-4 py-2.5 text-xs sm:text-sm" title="Reset Seluruh Data ke Awal">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span>Reset Data</span>
+        </button>
+        <button onclick="confirmExitApp()" class="btn-3d btn-coral px-4 py-2.5 text-xs sm:text-sm" title="Keluar dari Aplikasi">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Keluar Aplikasi</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="max-w-6xl w-full mx-auto my-6 z-10">
+      <div class="pixar-card p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-gradient-to-br from-amber-300/35 to-emerald-300/25 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-20 w-80 h-80 rounded-full bg-gradient-to-tr from-blue-400/25 to-violet-400/25 blur-2xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500/15 to-blue-500/15 border border-emerald-300/60 text-emerald-800 text-xs sm:text-sm font-extrabold">
+              <i class="fa-solid fa-sparkles text-amber-500"></i>
+              <span>PORTAL DIGITAL GURU PAI SEKOLAH DASAR</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-600 to-blue-700 leading-tight">
+                REKAP NILAI RAPOR PAI KELAS 1–6
+              </h1>
+              <p class="text-base sm:text-lg font-semibold text-slate-600">
+                Aplikasi Pengolahan Nilai Pendidikan Agama Islam Sekolah Dasar
+              </p>
+            </div>
+
+            <!-- Security Password Card -->
+            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-50 via-blue-50/60 to-emerald-50/60 border-2 border-white shadow-inner space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30">
+                  <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Keamanan Aplikasi</h2>
+                  <p class="text-xs sm:text-sm font-medium text-slate-600">Masukkan kata sandi aplikasi.</p>
+                </div>
+              </div>
+
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                  <i class="fa-solid fa-key"></i>
+                </span>
+                <input
+                  type="password"
+                  id="app-password-input"
+                  placeholder="Masukkan kata sandi aplikasi..."
+                  autocomplete="off"
+                  onkeydown="if(event.key==='Enter') verifyAppPassword()"
+                  class="pixar-input w-full pl-11 pr-12 py-3.5 text-sm sm:text-base font-bold text-slate-800 tracking-wider"
+                />
+                <button
+                  type="button"
+                  onclick="togglePasswordVisibility()"
+                  class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 hover:text-emerald-600 transition"
+                  title="Tampilkan / Sembunyikan Sandi"
+                >
+                  <i id="password-eye-icon" class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+
+              <div id="password-error-msg" class="hidden text-xs sm:text-sm font-bold text-rose-600 flex items-center gap-2 bg-rose-50 px-3.5 py-2 rounded-xl border border-rose-200">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>Kata sandi salah! Silakan masukkan kata sandi yang benar untuk masuk.</span>
+              </div>
+
+              <button onclick="verifyAppPassword()" class="btn-3d btn-emerald w-full py-4 px-6 text-base sm:text-lg shadow-xl">
+                <i class="fa-solid fa-rocket text-amber-300 text-xl"></i>
+                <span>MULAI MENGERJAKAN</span>
+              </button>
+            </div>
+
+            <!-- Creator Credit -->
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-amber-950 font-bold shadow-sm">
+                <i class="fa-solid fa-award text-amber-500 text-base"></i>
+                <span>Dibuat oleh: MOCHAMMAD IKHWANUS SHOFA, S.Pd.I</span>
+              </div>
+              <span class="text-slate-500 font-semibold"><i class="fa-solid fa-hard-drive text-emerald-600 mr-1"></i> Penyimpanan Lokal Otomatis</span>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Pixar-Style Islamic Education SVG Illustration -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="w-full max-w-md animate-float">
+              <svg viewBox="0 0 460 440" class="w-full h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="glowBg" cx="50%" cy="45%" r="50%">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85" />
+                    <stop offset="55%" stop-color="#6ee7b7" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="pedestalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="50%" stop-color="#059669" />
+                    <stop offset="100%" stop-color="#064e3b" />
+                  </linearGradient>
+                  <linearGradient id="gold3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a" />
+                    <stop offset="45%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#b45309" />
+                  </linearGradient>
+                  <linearGradient id="bookCover" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="50%" stop-color="#2563eb" />
+                    <stop offset="100%" stop-color="#1e3a8a" />
+                  </linearGradient>
+                  <linearGradient id="pageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                  </linearGradient>
+                  <linearGradient id="domeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#c084fc" />
+                    <stop offset="55%" stop-color="#7c3aed" />
+                    <stop offset="100%" stop-color="#4c1d95" />
+                  </linearGradient>
+                </defs>
+
+                <circle cx="230" cy="215" r="195" fill="url(#glowBg)" />
+
+                <g transform="translate(75, 65)">
+                  <path d="M28 4 C13 10, 6 27, 13 42 C20 57, 38 62, 52 54 C39 56, 26 48, 22 35 C18 22, 22 10, 28 4 Z" fill="url(#gold3D)" />
+                </g>
+                <polygon points="370,68 377,85 395,87 381,99 385,117 370,107 355,117 359,99 345,87 363,85" fill="url(#gold3D)" />
+                <circle cx="115" cy="145" r="9" fill="#fb7185" />
+                <circle cx="355" cy="155" r="11" fill="#34d399" />
+                <circle cx="388" cy="245" r="7" fill="#fbbf24" />
+
+                <path d="M145 225 C145 155, 230 115, 230 92 C230 115, 315 155, 315 225 Z" fill="url(#domeGrad)" opacity="0.92" />
+                <rect x="226" y="66" width="8" height="28" rx="4" fill="url(#gold3D)" />
+                <circle cx="230" cy="62" r="8" fill="url(#gold3D)" />
+
+                <line x1="355" y1="18" x2="355" y2="112" stroke="#d97706" stroke-width="4" stroke-linecap="round" />
+                <polygon points="340,115 370,115 378,132 332,132" fill="url(#gold3D)" />
+                <rect x="335" y="132" width="40" height="46" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" />
+                <ellipse cx="355" cy="155" rx="10" ry="15" fill="#fbbf24" />
+                <polygon points="332,178 378,178 366,193 344,193" fill="url(#gold3D)" />
+
+                <ellipse cx="230" cy="368" rx="165" ry="34" fill="#064e3b" opacity="0.22" />
+                <rect x="85" y="315" width="290" height="46" rx="23" fill="url(#pedestalGrad)" />
+                <rect x="100" y="321" width="260" height="12" rx="6" fill="#6ee7b7" opacity="0.45" />
+
+                <path d="M110 295 L230 322 L350 295 L335 316 L230 342 L125 316 Z" fill="url(#bookCover)" />
+                <path d="M118 286 C155 272, 195 278, 230 298 L230 318 C195 300, 155 294, 118 304 Z" fill="url(#pageGrad)" />
+                <path d="M342 286 C305 272, 265 278, 230 298 L230 318 C265 300, 305 294, 342 304 Z" fill="url(#pageGrad)" />
+
+                <g transform="translate(178, 165)">
+                  <circle cx="52" cy="52" r="48" fill="url(#gold3D)" stroke="#ffffff" stroke-width="4" />
+                  <circle cx="52" cy="52" r="37" fill="#fffbeb" opacity="0.28" />
+                  <text x="52" y="48" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22">PAI</text>
+                  <text x="52" y="68" text-anchor="middle" fill="#fef3c7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">SD 1–6</text>
+                </g>
+
+                <g transform="translate(82, 205) rotate(-18)">
+                  <rect x="0" y="0" width="22" height="78" rx="8" fill="#fb7185" />
+                  <rect x="0" y="0" width="22" height="16" rx="6" fill="#fde047" />
+                  <polygon points="0,78 22,78 11,98" fill="#fed7aa" />
+                  <polygon points="8,92 14,92 11,98" fill="#1e293b" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="max-w-6xl w-full mx-auto text-center text-xs font-semibold text-slate-500 pb-2">
+      Aplikasi Pengolahan Nilai Rapor PAI SD • Mendukung Ekspor JPG, Word (.DOCX), PDF, Excel (.XLSX) & Cetak 1 Lembar Penuh A4/F4
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: HALAMAN IDENTITAS GURU DAN SEKOLAH                            -->
+  <!-- ===================================================================== -->
+  <section id="page-identity" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div class="pixar-card p-6 sm:p-8 bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-700 text-white relative overflow-hidden">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-amber-200 text-xs font-extrabold tracking-wide">
+            LANGKAH 1 • PENGATURAN DATA UTAMA
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Identitas Guru, Kepala Sekolah & Administrasi</h2>
+          <p class="text-sm sm:text-base text-emerald-50 max-w-2xl">
+            Lengkapi data identitas berikut. Semua data tersimpan otomatis di perangkat Anda dan akan langsung tampil pada lembar rapor serta pengesahan tanda tangan.
+          </p>
+        </div>
+        <div class="w-28 h-28 flex-shrink-0 animate-float">
+          <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="25" width="110" height="90" rx="24" fill="#ffffff" />
+            <rect x="25" y="38" width="90" height="22" rx="11" fill="#3b82f6" />
+            <circle cx="48" cy="84" r="16" fill="#fbbf24" />
+            <rect x="72" y="72" width="40" height="9" rx="4.5" fill="#10b981" />
+            <rect x="72" y="88" width="28" height="9" rx="4.5" fill="#94a3b8" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Card 1: Identitas Guru PAI -->
+      <div class="pixar-card p-6 border-t-8 border-emerald-500 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30">
+            <i class="fa-solid fa-chalkboard-user text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Identitas Guru PAI</h3>
+            <p class="text-xs font-semibold text-emerald-600">Data Pendidik & Satuan Pendidikan</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">1. Nama Lengkap Guru PAI</label>
+            <input type="text" id="id-guru-nama" oninput="autoSaveIdentity()" placeholder="Contoh: Mochammad Ikhwanus Shofa, S.Pd.I" class="pixar-input w-full px-4 py-3 text-sm font-semibold text-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">2. NIP Guru PAI</label>
+            <input type="text" id="id-guru-nip" oninput="autoSaveIdentity()" placeholder="Contoh: 19880512 201903 1 004 atau -" class="pixar-input w-full px-4 py-3 text-sm font-semibold text-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">3. Nama Sekolah</label>
+            <input type="text" id="id-sekolah-nama" oninput="autoSaveIdentity()" placeholder="Contoh: SDN Lumajang 01" class="pixar-input w-full px-4 py-3 text-sm font-semibold text-slate-800" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Identitas Kepala Sekolah -->
+      <div class="pixar-card p-6 border-t-8 border-blue-500 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-400 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/30">
+            <i class="fa-solid fa-user-tie text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Identitas Kepala Sekolah</h3>
+            <p class="text-xs font-semibold text-blue-600">Pejabat Penandatangan Pengesahan</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">4. Nama Lengkap Kepala Sekolah</label>
+            <input type="text" id="id-kepsek-nama" oninput="autoSaveIdentity()" placeholder="Contoh: Drs. H. Ahmad Fauzi, M.Pd" class="pixar-input w-full px-4 py-3 text-sm font-semibold text-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">5. NIP Kepala Sekolah</label>
+            <input type="text" id="id-kepsek-nip" oninput="autoSaveIdentity()" placeholder="Contoh: 19700415 199802 1 002" class="pixar-input w-full px-4 py-3 text-sm font-semibold text-slate-800" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-100 text-xs text-blue-800 font-medium leading-relaxed">
+            <i class="fa-solid fa-circle-info text-blue-600 mr-1"></i>
+            Nama & NIP Kepala Sekolah otomatis mengisi bagian <b>"Mengetahui, Kepala Sekolah"</b> di bawah tabel nilai dan pratinjau rapor.
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Identitas Administrasi -->
+      <div class="pixar-card p-6 border-t-8 border-amber-500 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30">
+            <i class="fa-solid fa-calendar-check text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Identitas Administrasi</h3>
+            <p class="text-xs font-semibold text-amber-600">Tanggal, Semester & Tahun Pelajaran</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">6a. Tempat</label>
+              <input type="text" id="id-tempat" oninput="autoSaveIdentity()" placeholder="Lumajang" class="pixar-input w-full px-3.5 py-3 text-sm font-semibold text-slate-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">6b. Tanggal Pembuatan</label>
+              <input type="date" id="id-tanggal" oninput="autoSaveIdentity()" class="pixar-input w-full px-3.5 py-3 text-sm font-semibold text-slate-800" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">7. Pilihan Semester</label>
+            <select id="id-semester" onchange="autoSaveIdentity()" class="pixar-input w-full px-4 py-3 text-sm font-bold text-slate-800">
+              <option value="I (Ganjil)">Semester I (Ganjil)</option>
+              <option value="II (Genap)">Semester II (Genap)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">8. Tahun Pelajaran</label>
+            <input type="text" id="id-tahun-pelajaran" oninput="autoSaveIdentity()" placeholder="Contoh: 2025/2026" class="pixar-input w-full px-4 py-3 text-sm font-semibold text-slate-800" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pixar-card p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-700">
+        <i class="fa-solid fa-cloud-check text-lg"></i>
+        <span>Status: Tersimpan otomatis di penyimpanan lokal perangkat.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="saveIdentityExplicit()" class="btn-3d btn-royal px-6 py-3.5 text-sm">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span>SIMPAN IDENTITAS</span>
+        </button>
+        <button onclick="saveIdentityAndContinue()" class="btn-3d btn-emerald px-7 py-3.5 text-sm sm:text-base">
+          <span>LANJUTKAN</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: HALAMAN PEMILIHAN KELAS & ROMBONGAN BELAJAR                   -->
+  <!-- ===================================================================== -->
+  <section id="page-classes" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div class="pixar-card p-6 sm:p-8 bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-amber-200 text-xs font-extrabold">
+          LANGKAH 2 • PILIH JENJANG & ROMBEL
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Pilih Kelas & Rombongan Belajar</h2>
+        <p class="text-sm sm:text-base text-indigo-100 max-w-2xl">
+          Pilih kelas 1 sampai 6, tentukan atau tambahkan nama rombongan belajar (rombel) secara manual, lalu klik <b>MASUK KELAS</b> untuk mulai mengelola nilai siswa.
+        </p>
+      </div>
+      <div class="w-28 h-28 flex-shrink-0 animate-float">
+        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="22" width="104" height="96" rx="26" fill="#ffffff" />
+          <circle cx="50" cy="54" r="16" fill="#fb7185" />
+          <circle cx="90" cy="54" r="16" fill="#34d399" />
+          <circle cx="50" cy="90" r="16" fill="#fbbf24" />
+          <circle cx="90" cy="90" r="16" fill="#60a5fa" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="classes-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4: HALAMAN PENGISIAN DATA SISWA, TABEL NILAI & TANDA TANGAN      -->
+  <!-- ===================================================================== -->
+  <section id="page-gradebook" class="hidden max-w-[98%] 2xl:max-w-[1650px] mx-auto px-3 sm:px-5 py-5 space-y-6">
+    <!-- Top Active Class Info -->
+    <div class="pixar-card p-5 sm:p-6 bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="gb-badge-icon" class="w-16 h-16 rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white text-2xl font-extrabold shadow-xl">
+            1A
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
+                KELAS & ROMBEL AKTIF
+              </span>
+              <span id="gb-school-label" class="text-xs font-semibold text-slate-300">SD Negeri</span>
+            </div>
+            <h2 id="gb-class-title" class="text-xl sm:text-2xl font-extrabold mt-1">Kelas 1 • Rombel 1A</h2>
+            <p id="gb-meta-info" class="text-xs sm:text-sm text-emerald-200 font-medium">
+              Semester I (Ganjil) • Tahun Pelajaran 2025/2026
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="navigateTo('classes')" class="btn-3d btn-slate px-4 py-2.5 text-xs sm:text-sm">
+            <i class="fa-solid fa-exchange-alt text-violet-600"></i>
+            <span>Ganti Kelas / Rombel</span>
+          </button>
+          <button onclick="confirmClearClassData()" class="btn-3d btn-coral px-4 py-2.5 text-xs sm:text-sm">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Hapus Data Kelas Ini</span>
+          </button>
+          <button onclick="saveCurrentClassExplicit()" class="btn-3d btn-emerald px-5 py-2.5 text-xs sm:text-sm">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>SIMPAN NILAI</span>
+          </button>
+          <button onclick="openPreviewPage()" class="btn-3d btn-gold px-5 py-2.5 text-xs sm:text-sm">
+            <i class="fa-solid fa-print"></i>
+            <span>PRATINJAU & CETAK</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PENGISIAN DATA SISWA (IMPOR EXCEL DINAMIS & INPUT MANUAL) -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <!-- A. Impor Data melalui Excel -->
+      <div class="xl:col-span-5 pixar-card p-5 sm:p-6 border-l-8 border-emerald-500 flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-800">A. Impor Data & Nilai via Excel</h3>
+              <p class="text-xs font-medium text-slate-500">
+                Template Excel otomatis menyesuaikan struktur <b>Tabel Pengolahan Nilai Rapor PAI</b> (No, Nama, PH aktif, STS, SAS, BTTQ, Hasil). Bisa unggah nama saja atau langsung beserta nilainya!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button onclick="downloadExcelTemplate()" class="btn-3d btn-royal py-3 px-4 text-xs sm:text-sm">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span>UNDUH TEMPLATE EXCEL</span>
+          </button>
+          <button onclick="triggerExcelImport()" class="btn-3d btn-emerald py-3 px-4 text-xs sm:text-sm">
+            <i class="fa-solid fa-file-arrow-up"></i>
+            <span>UNGGAH FILE EXCEL</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- B. Input Manual & Pencarian Siswa -->
+      <div class="xl:col-span-7 pixar-card p-5 sm:p-6 border-l-8 border-blue-500 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-800">B. Tambah Siswa Manual & Pencarian</h3>
+              <p class="text-xs font-medium text-slate-500">Tambahkan siswa satu per satu atau cari nama siswa di daftar.</p>
+            </div>
+          </div>
+
+          <span id="student-count-pill" class="px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">
+            Total: 0 Siswa
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1">No. Absen</label>
+            <input type="number" id="manual-absen-input" min="1" placeholder="1" class="pixar-input w-full px-3.5 py-2.5 text-sm font-bold text-slate-800" />
+          </div>
+          <div class="sm:col-span-6">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1">Nama Lengkap Siswa</label>
+            <input type="text" id="manual-nama-input" onkeydown="if(event.key==='Enter') addManualStudent()" placeholder="Ketik nama lengkap siswa..." class="pixar-input w-full px-3.5 py-2.5 text-sm font-semibold text-slate-800" />
+          </div>
+          <div class="sm:col-span-3">
+            <button onclick="addManualStudent()" class="btn-3d btn-violet w-full py-2.5 px-4 text-xs sm:text-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span>Tambah Siswa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <input type="text" id="student-search-input" oninput="renderGradeTable()" placeholder="Cari nama siswa atau nomor absen..." class="pixar-input w-full pl-10 pr-4 py-2 text-xs sm:text-sm font-medium text-slate-700" />
+        </div>
+      </div>
+    </div>
+
+    <!-- TABEL PENGOLAHAN NILAI RAPOR -->
+    <div class="pixar-card p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-table-list text-emerald-600"></i>
+            <span>Tabel Pengolahan Nilai Rapor PAI</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Isi nilai angka <b>0–100</b>. Kolom kosong atau bertanda silang (<b>✕</b>) pada PH tidak dihitung sebagai nilai nol.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="addPHColumn()" class="btn-3d btn-emerald px-4 py-2 text-xs sm:text-sm">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Tambah Kolom PH</span>
+          </button>
+          <button onclick="saveCurrentClassExplicit()" class="btn-3d btn-royal px-4 py-2 text-xs sm:text-sm">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>SIMPAN NILAI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend Predikat -->
+      <div class="flex flex-wrap items-center gap-2 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-200/80">
+        <span class="font-extrabold text-slate-700 mr-1"><i class="fa-solid fa-medal text-amber-500 mr-1"></i> Rentang Predikat:</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold">90–100 : A (Sangat Baik)</span>
+        <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold">80–89 : B (Baik)</span>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold">70–79 : C (Cukup)</span>
+        <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold">0–69 : D (Perlu Bimbingan)</span>
+        <span class="ml-auto text-slate-500 font-semibold"><i class="fa-solid fa-xmark text-rose-500"></i> = Tandai PH tidak diikuti/kosong</span>
+      </div>
+
+      <div class="table-scroll-wrap border border-slate-200 bg-white">
+        <table id="grade-table" class="w-full text-xs sm:text-sm border-collapse">
+          <thead id="grade-table-head"></thead>
+          <tbody id="grade-table-body" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PENGESAHAN DAN TANDA TANGAN DIGITAL -->
+    <div class="pixar-card p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-signature text-blue-600"></i>
+            <span>Pengesahan & Tanda Tangan Digital</span>
+          </h3>
+          <p class="text-xs text-slate-500">
+            Nama, NIP, tempat, dan tanggal terisi otomatis dari Identitas, namun tetap dapat diedit langsung di bawah ini. Gunakan mouse atau layar sentuh untuk tanda tangan.
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+          <i class="fa-solid fa-pen-nib mr-1"></i> Mendukung Mouse & Layar Sentuh
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">
+        <!-- Kiri: Kepala Sekolah -->
+        <div class="p-5 rounded-3xl bg-slate-50/90 border-2 border-slate-200/80 space-y-3 flex flex-col items-center text-center">
+          <div class="w-full max-w-md space-y-1">
+            <p class="text-sm font-bold text-slate-700">Mengetahui,</p>
+            <p class="text-sm font-extrabold text-slate-900">Kepala Sekolah</p>
+          </div>
+
+          <div class="w-full max-w-md">
+            <canvas id="sig-canvas-kepsek" width="420" height="150" class="sig-canvas w-full h-36 bg-white rounded-2xl border-2 border-dashed border-slate-300 shadow-inner"></canvas>
+            <div class="flex items-center justify-center gap-2 mt-2.5">
+              <button type="button" onclick="undoSignature('kepsek')" class="btn-3d btn-slate px-3.5 py-1.5 text-xs">
+                <i class="fa-solid fa-rotate-left text-amber-600"></i>
+                <span>ULANGI TANDA TANGAN</span>
+              </button>
+              <button type="button" onclick="clearSignature('kepsek')" class="btn-3d btn-coral px-3.5 py-1.5 text-xs">
+                <i class="fa-solid fa-eraser"></i>
+                <span>HAPUS TANDA TANGAN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full max-w-md space-y-2 pt-2">
+            <input type="text" id="sign-kepsek-nama" oninput="saveSignatureMeta()" placeholder="Nama Lengkap Kepala Sekolah" class="pixar-input w-full px-3.5 py-2 text-center text-sm font-extrabold text-slate-900 underline" />
+            <div class="flex items-center justify-center gap-1.5">
+              <span class="text-xs sm:text-sm font-bold text-slate-700">NIP.</span>
+              <input type="text" id="sign-kepsek-nip" oninput="saveSignatureMeta()" placeholder=".................................." class="pixar-input w-64 px-3 py-1.5 text-center text-xs sm:text-sm font-semibold text-slate-800" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Guru PAI -->
+        <div class="p-5 rounded-3xl bg-slate-50/90 border-2 border-slate-200/80 space-y-3 flex flex-col items-center text-center">
+          <div class="w-full max-w-md space-y-1">
+            <input type="text" id="sign-tempat-tanggal" oninput="saveSignatureMeta()" placeholder="Lumajang, ......................" class="pixar-input w-full px-3.5 py-1.5 text-center text-sm font-bold text-slate-800" />
+            <p class="text-sm font-extrabold text-slate-900 pt-1">Guru Pendidikan Agama Islam</p>
+          </div>
+
+          <div class="w-full max-w-md">
+            <canvas id="sig-canvas-guru" width="420" height="150" class="sig-canvas w-full h-36 bg-white rounded-2xl border-2 border-dashed border-slate-300 shadow-inner"></canvas>
+            <div class="flex items-center justify-center gap-2 mt-2.5">
+              <button type="button" onclick="undoSignature('guru')" class="btn-3d btn-slate px-3.5 py-1.5 text-xs">
+                <i class="fa-solid fa-rotate-left text-amber-600"></i>
+                <span>ULANGI TANDA TANGAN</span>
+              </button>
+              <button type="button" onclick="clearSignature('guru')" class="btn-3d btn-coral px-3.5 py-1.5 text-xs">
+                <i class="fa-solid fa-eraser"></i>
+                <span>HAPUS TANDA TANGAN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full max-w-md space-y-2 pt-2">
+            <input type="text" id="sign-guru-nama" oninput="saveSignatureMeta()" placeholder="Nama Lengkap Guru PAI" class="pixar-input w-full px-3.5 py-2 text-center text-sm font-extrabold text-slate-900 underline" />
+            <div class="flex items-center justify-center gap-1.5">
+              <span class="text-xs sm:text-sm font-bold text-slate-700">NIP.</span>
+              <input type="text" id="sign-guru-nip" oninput="saveSignatureMeta()" placeholder=".................................." class="pixar-input w-64 px-3 py-1.5 text-center text-xs sm:text-sm font-semibold text-slate-800" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <button onclick="navigateTo('classes')" class="btn-3d btn-slate px-5 py-3 text-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Kembali ke Pilih Kelas</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="saveCurrentClassExplicit()" class="btn-3d btn-emerald px-6 py-3 text-sm">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>SIMPAN SEMUA DATA</span>
+          </button>
+          <button onclick="openPreviewPage()" class="btn-3d btn-gold px-7 py-3 text-sm sm:text-base">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>PRATINJAU DOKUMEN RAPOR</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 5: HALAMAN PRATINJAU (1 LEMBAR PENUH), UNDUH & CETAK             -->
+  <!-- ===================================================================== -->
+  <section id="page-preview" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-5">
+    <div class="pixar-card p-5 sm:p-6 space-y-5 border-t-8 border-amber-400">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+              PRATINJAU DOKUMEN RESMI
+            </span>
+            <span id="autofit-status-badge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Auto-Fit: Pas 1 Lembar Penuh</span>
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Pengaturan Kertas, Unduh & Cetak Rapor PAI</h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Ukuran tabel, huruf, dan ruang tanda tangan disesuaikan otomatis agar <b>selalu pas & penuh dalam 1 lembar kertas saja</b> tanpa pecah halaman.
+          </p>
+        </div>
+
+        <button onclick="navigateTo('gradebook')" class="btn-3d btn-slate px-5 py-3 text-xs sm:text-sm self-start lg:self-auto">
+          <i class="fa-solid fa-pen-to-square text-blue-600"></i>
+          <span>KEMBALI UNTUK EDIT</span>
+        </button>
+      </div>
+
+      <!-- Paper Size, Zoom & 5 Export/Print Actions -->
+      <div class="space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <div class="lg:col-span-5 space-y-1">
+            <label class="block text-xs font-extrabold text-slate-700 uppercase">
+              <i class="fa-solid fa-file-invoice text-emerald-600 mr-1"></i> Pilihan Ukuran & Orientasi Kertas:
+            </label>
+            <select id="paper-size-select" onchange="renderPreviewSinglePage()" class="pixar-input w-full px-4 py-3 text-sm font-extrabold text-slate-800">
+              <option value="A4-portrait">A4 Portrait (Potret - 210 × 297 mm)</option>
+              <option value="A4-landscape" selected>A4 Landscape (Lanskap - 297 × 210 mm)</option>
+              <option value="F4-portrait">F4 Portrait (Potret - 215 × 330 mm)</option>
+              <option value="F4-landscape">F4 Landscape (Lanskap - 330 × 215 mm)</option>
+            </select>
+          </div>
+
+          <!-- Screen Zoom Controls (Does not affect print/export size) -->
+          <div class="lg:col-span-7 flex flex-wrap items-center justify-between lg:justify-end gap-2">
+            <span class="text-xs font-extrabold text-slate-600"><i class="fa-solid fa-magnifying-glass text-blue-600 mr-1"></i> Zoom Layar:</span>
+            <div class="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-inner">
+              <button type="button" onclick="adjustPreviewZoom(-0.1)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span id="preview-zoom-label" class="px-2 text-xs font-extrabold text-slate-800 min-w-[48px] text-center">100%</span>
+              <button type="button" onclick="adjustPreviewZoom(0.1)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <button type="button" onclick="setPreviewZoomAutoFitScreen()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-extrabold text-xs">
+                Pas Layar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Tombol Unduh + 1 Cetak Langsung (Hanya muncul di Halaman Pratinjau) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-1">
+          <button onclick="exportToJPG()" class="btn-3d btn-violet py-3.5 px-3 text-xs sm:text-sm">
+            <i class="fa-solid fa-image"></i>
+            <span>UNDUH JPG</span>
+          </button>
+          <button onclick="exportToWord()" class="btn-3d btn-royal py-3.5 px-3 text-xs sm:text-sm">
+            <i class="fa-solid fa-file-word"></i>
+            <span>UNDUH WORD</span>
+          </button>
+          <button onclick="exportToPDF()" class="btn-3d btn-coral py-3.5 px-3 text-xs sm:text-sm">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>UNDUH PDF</span>
+          </button>
+          <button onclick="exportToExcel()" class="btn-3d btn-teal py-3.5 px-3 text-xs sm:text-sm">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>UNDUH EXCEL</span>
+          </button>
+          <button onclick="printDocumentDirect()" class="btn-3d btn-emerald py-3.5 px-3 text-xs sm:text-sm col-span-2 sm:col-span-1">
+            <i class="fa-solid fa-print"></i>
+            <span>CETAK LANGSUNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single-Page Preview Stage -->
+    <div id="preview-zoom-stage">
+      <div id="preview-zoom-wrapper">
+        <div id="print-sheets-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DIALOGS                                                         -->
+  <!-- ===================================================================== -->
+
+  <!-- Generic Confirmation Modal (Ya / Tidak) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pixar-card max-w-md w-full p-6 sm:p-7 text-center space-y-5">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl shadow-inner">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div class="space-y-2">
+        <h3 id="confirm-modal-title" class="text-xl font-extrabold text-slate-800">Konfirmasi</h3>
+        <p id="confirm-modal-text" class="text-sm text-slate-600 leading-relaxed">Apakah Anda yakin?</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="btn-3d btn-slate py-3 px-4 text-sm">
+          <i class="fa-solid fa-xmark"></i>
+          <span>Tidak</span>
+        </button>
+        <button id="confirm-modal-yes" class="btn-3d btn-coral py-3 px-4 text-sm">
+          <i class="fa-solid fa-check"></i>
+          <span>Ya</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Rombel Modal (Pengganti prompt()) -->
+  <div id="edit-rombel-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pixar-card max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-violet-600"></i>
+          <span>Edit Nama Rombongan Belajar</span>
+        </h3>
+        <button onclick="closeEditRombelModal()" class="text-slate-400 hover:text-slate-700 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <input type="hidden" id="edit-rombel-grade" />
+      <input type="hidden" id="edit-rombel-idx" />
+      <div>
+        <label class="block text-xs font-extrabold text-slate-700 mb-1.5">Nama Rombel Baru</label>
+        <input type="text" id="edit-rombel-name-input" onkeydown="if(event.key==='Enter') saveEditedRombel()" class="pixar-input w-full px-4 py-2.5 text-sm font-bold text-slate-800" />
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeEditRombelModal()" class="btn-3d btn-slate px-4 py-2.5 text-xs sm:text-sm">Batal</button>
+        <button onclick="saveEditedRombel()" class="btn-3d btn-emerald px-5 py-2.5 text-xs sm:text-sm">
+          <i class="fa-solid fa-check"></i> Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div id="edit-student-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pixar-card max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-user-pen text-blue-600"></i>
+          <span>Edit Data Siswa</span>
+        </h3>
+        <button onclick="closeEditStudentModal()" class="text-slate-400 hover:text-slate-700 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <input type="hidden" id="edit-student-id" />
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Nomor Absen</label>
+          <input type="number" id="edit-student-absen" min="1" class="pixar-input w-full px-4 py-2.5 text-sm font-bold text-slate-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Nama Lengkap Siswa</label>
+          <input type="text" id="edit-student-nama" onkeydown="if(event.key==='Enter') saveEditedStudent()" class="pixar-input w-full px-4 py-2.5 text-sm font-semibold text-slate-800" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeEditStudentModal()" class="btn-3d btn-slate px-4 py-2.5 text-xs sm:text-sm">Batal</button>
+        <button onclick="saveEditedStudent()" class="btn-3d btn-emerald px-5 py-2.5 text-xs sm:text-sm">
+          <i class="fa-solid fa-check"></i> Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post-Download Modal -->
+  <div id="post-download-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="pixar-card max-w-lg w-full p-6 sm:p-8 text-center space-y-5">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shadow-inner">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xl font-extrabold text-slate-800">Dokumen Berhasil Diunduh!</h3>
+        <p id="post-download-desc" class="text-sm text-slate-600">
+          File rapor Anda telah berhasil dibuat dan disimpan ke perangkat Anda.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <button onclick="viewDownloadedResult()" class="btn-3d btn-royal py-3.5 px-4 text-xs sm:text-sm">
+          <i class="fa-solid fa-eye"></i>
+          <span>Lihat Hasil Dokumen</span>
+        </button>
+        <button onclick="closePostDownloadModal()" class="btn-3d btn-emerald py-3.5 px-4 text-xs sm:text-sm">
+          <i class="fa-solid fa-arrow-rotate-left"></i>
+          <span>Kembali ke Aplikasi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Result Viewer Overlay -->
+  <div id="doc-viewer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex flex-col">
+    <div class="p-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-file-circle-check text-emerald-400 text-xl"></i>
+        <span id="doc-viewer-title" class="font-bold text-sm sm:text-base">Pratinjau Hasil Dokumen Unduhan</span>
+      </div>
+      <button onclick="closeDocViewer()" class="btn-3d btn-coral px-4 py-2 text-xs sm:text-sm">
+        <i class="fa-solid fa-xmark"></i>
+        <span>Tutup & Kembali ke Aplikasi</span>
+      </button>
+    </div>
+    <div id="doc-viewer-body" class="flex-1 overflow-auto p-4 sm:p-8 flex flex-col items-center gap-6"></div>
+  </div>
+
+  <!-- App Exit Screen Overlay -->
+  <div id="exit-screen" class="hidden fixed inset-0 z-50 bg-gradient-to-br from-slate-900 via-emerald-950 to-indigo-950 text-white flex items-center justify-center p-6">
+    <div class="pixar-card max-w-lg w-full p-8 sm:p-10 text-center space-y-6 text-slate-800">
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-4xl shadow-xl">
+        <i class="fa-solid fa-mosque"></i>
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-2xl font-extrabold text-slate-800">Terima Kasih Telah Menggunakan Aplikasi</h2>
+        <p class="text-sm text-slate-600">
+          Seluruh data nilai dan identitas Anda telah tersimpan aman di perangkat ini. Anda dapat menutup tab browser ini atau masuk kembali kapan saja.
+        </p>
+        <p class="text-xs font-bold text-emerald-700 pt-1">
+          Dibuat oleh: MOCHAMMAD IKHWANUS SHOFA, S.Pd.I
+        </p>
+      </div>
+      <button onclick="reopenAppFromExit()" class="btn-3d btn-emerald w-full py-3.5 px-6 text-sm sm:text-base">
+        <i class="fa-solid fa-door-open"></i>
+        <span>Buka Kembali Aplikasi</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixar-card px-8 py-6 flex flex-col items-center gap-3 text-center">
+      <div class="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+      <p id="loading-text" class="text-sm font-extrabold text-slate-800">Memproses dokumen...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & STORAGE KEYS
+    // =========================================================================
+    const APP_PASSWORD = 'GPAILUMAJANG';
+    const STORAGE_KEYS = {
+      IDENTITY: 'pai_rapor_identity_v1',
+      ROMBELS: 'pai_rapor_rombels_v1',
+      CLASS_PREFIX: 'pai_rapor_class_data_v1_'
+    };
+
+    const DEFAULT_ROMBELS = {
+      1: ['1', '1A'],
+      2: ['2', '2A'],
+      3: ['3', '3A'],
+      4: ['4', '4A'],
+      5: ['5', '5A'],
+      6: ['6', '6A']
+    };
+
+    let isAuthenticated = false;
+    let currentPage = 'home';
+    let activeGrade = 1;
+    let activeRombel = '1';
+    let currentPreviewZoom = 1.0;
+
+    let identityData = {
+      guruNama: '',
+      guruNip: '',
+      sekolahNama: '',
+      kepsekNama: '',
+      kepsekNip: '',
+      tempat: 'Lumajang',
+      tanggal: new Date().toISOString().split('T')[0],
+      semester: 'I (Ganjil)',
+      tahunPelajaran: '2025/2026'
+    };
+
+    let rombelMap = JSON.parse(JSON.stringify(DEFAULT_ROMBELS));
+
+    let activeClassData = {
+      phColumns: [
+        { id: 'ph1', label: 'PH 1' },
+        { id: 'ph2', label: 'PH 2' },
+        { id: 'ph3', label: 'PH 3' },
+        { id: 'ph4', label: 'PH 4' },
+        { id: 'ph5', label: 'PH 5' }
+      ],
+      students: [],
+      signatures: {
+        kepsekDataUrl: '',
+        guruDataUrl: '',
+        kepsekNama: '',
+        kepsekNip: '',
+        guruNama: '',
+        guruNip: '',
+        tempatTanggal: ''
+      }
+    };
+
+    const sigHistory = { kepsek: [], guru: [] };
+
+    let lastExportResult = {
+      type: '',
+      title: '',
+      images: [],
+      blobUrl: null,
+      fileName: ''
+    };
+
+    // =========================================================================
+    // 2. INITIALIZATION & UTILITIES
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadIdentityFromStorage();
+      loadRombelsFromStorage();
+      initSignatureCanvases();
+      renderClassesGrid();
+    });
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        error: 'bg-rose-600 text-white border-rose-400',
+        info: 'bg-blue-600 text-white border-blue-400',
+        warning: 'bg-amber-500 text-slate-950 border-amber-300'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        info: 'fa-circle-info',
+        warning: 'fa-triangle-exclamation'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 shadow-2xl font-bold text-xs sm:text-sm transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.success}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeXml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function formatIndonesianDate(isoDateStr) {
+      if (!isoDateStr) return '......................';
+      const months = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const parts = isoDateStr.split('-');
+      if (parts.length !== 3) return isoDateStr;
+      const year = parts[0];
+      const monthIdx = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      if (isNaN(day) || monthIdx < 0 || monthIdx > 11) return isoDateStr;
+      return `${day} ${months[monthIdx]} ${year}`;
+    }
+
+    function colIndexToExcelLetter(idx) {
+      let letter = '';
+      let n = idx + 1;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        letter = String.fromCharCode(65 + rem) + letter;
+        n = Math.floor((n - 1) / 26);
+      }
+      return letter;
+    }
+
+    function toggleDataMenu() {
+      document.getElementById('data-dropdown').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('data-dropdown');
+      if (dd && !dd.classList.contains('hidden')) {
+        if (!e.target.closest('#data-dropdown') && !e.target.closest('button[onclick="toggleDataMenu()"]')) {
+          dd.classList.add('hidden');
+        }
+      }
+    });
+
+    // =========================================================================
+    // 3. AUTHENTICATION & NAVIGATION
+    // =========================================================================
+    function togglePasswordVisibility() {
+      const input = document.getElementById('app-password-input');
+      const icon = document.getElementById('password-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function verifyAppPassword() {
+      const input = document.getElementById('app-password-input');
+      const errBox = document.getElementById('password-error-msg');
+      if (input.value.trim() === APP_PASSWORD) {
+        isAuthenticated = true;
+        errBox.classList.add('hidden');
+        input.value = '';
+        showToast('Kata sandi benar! Selamat datang di Aplikasi Rapor PAI.', 'success');
+        navigateTo('identity');
+      } else {
+        isAuthenticated = false;
+        errBox.classList.remove('hidden');
+        showToast('Kata sandi salah! Masukkan GPAILUMAJANG.', 'error');
+        input.focus();
+      }
+    }
+
+    function goToHomeLocked() {
+      isAuthenticated = false;
+      document.getElementById('app-password-input').value = '';
+      document.getElementById('password-error-msg').classList.add('hidden');
+      navigateTo('home', true);
+      showToast('Anda kembali ke Beranda. Silakan masukkan kata sandi untuk masuk kembali.', 'info');
+    }
+
+    function navigateTo(targetPage, bypassAuth = false) {
+      if (targetPage !== 'home' && !isAuthenticated && !bypassAuth) {
+        showToast('Silakan masukkan kata sandi aplikasi terlebih dahulu.', 'warning');
+        goToHomeLocked();
+        return;
+      }
+
+      ['home', 'identity', 'classes', 'gradebook', 'preview'].forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      const targetEl = document.getElementById(`page-${targetPage}`);
+      if (targetEl) targetEl.classList.remove('hidden');
+
+      const navbar = document.getElementById('top-navbar');
+      const navSave = document.getElementById('nav-btn-save');
+      const navPreview = document.getElementById('nav-btn-preview');
+
+      if (targetPage === 'home') navbar.classList.add('hidden');
+      else navbar.classList.remove('hidden');
+
+      if (targetPage === 'gradebook') {
+        navSave.classList.remove('hidden');
+        navPreview.classList.remove('hidden');
+      } else {
+        navSave.classList.add('hidden');
+        navPreview.classList.add('hidden');
+      }
+
+      currentPage = targetPage;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBackPage() {
+      if (currentPage === 'preview') navigateTo('gradebook');
+      else if (currentPage === 'gradebook') navigateTo('classes');
+      else if (currentPage === 'classes') navigateTo('identity');
+      else if (currentPage === 'identity') goToHomeLocked();
+    }
+
+    function manualSaveCurrent() {
+      if (currentPage === 'identity') saveIdentityExplicit();
+      else if (currentPage === 'gradebook') saveCurrentClassExplicit();
+      else showToast('Semua data sudah tersimpan otomatis.', 'success');
+    }
+
+    // =========================================================================
+    // 4. IDENTITY MANAGEMENT (PAGE 2)
+    // =========================================================================
+    function loadIdentityFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.IDENTITY);
+        if (raw) identityData = { ...identityData, ...JSON.parse(raw) };
+      } catch (e) { console.error(e); }
+      populateIdentityForm();
+    }
+
+    function populateIdentityForm() {
+      document.getElementById('id-guru-nama').value = identityData.guruNama || '';
+      document.getElementById('id-guru-nip').value = identityData.guruNip || '';
+      document.getElementById('id-sekolah-nama').value = identityData.sekolahNama || '';
+      document.getElementById('id-kepsek-nama').value = identityData.kepsekNama || '';
+      document.getElementById('id-kepsek-nip').value = identityData.kepsekNip || '';
+      document.getElementById('id-tempat').value = identityData.tempat || 'Lumajang';
+      document.getElementById('id-tanggal').value = identityData.tanggal || new Date().toISOString().split('T')[0];
+      document.getElementById('id-semester').value = identityData.semester || 'I (Ganjil)';
+      document.getElementById('id-tahun-pelajaran').value = identityData.tahunPelajaran || '2025/2026';
+
+      const navSub = document.getElementById('nav-subtitle');
+      if (navSub) {
+        navSub.textContent = identityData.sekolahNama
+          ? `${identityData.sekolahNama} • ${identityData.semester}`
+          : `Semester ${identityData.semester} • TP ${identityData.tahunPelajaran}`;
+      }
+    }
+
+    function autoSaveIdentity() {
+      identityData = {
+        guruNama: document.getElementById('id-guru-nama').value.trim(),
+        guruNip: document.getElementById('id-guru-nip').value.trim(),
+        sekolahNama: document.getElementById('id-sekolah-nama').value.trim(),
+        kepsekNama: document.getElementById('id-kepsek-nama').value.trim(),
+        kepsekNip: document.getElementById('id-kepsek-nip').value.trim(),
+        tempat: document.getElementById('id-tempat').value.trim() || 'Lumajang',
+        tanggal: document.getElementById('id-tanggal').value,
+        semester: document.getElementById('id-semester').value,
+        tahunPelajaran: document.getElementById('id-tahun-pelajaran').value.trim() || '2025/2026'
+      };
+      localStorage.setItem(STORAGE_KEYS.IDENTITY, JSON.stringify(identityData));
+      const navSub = document.getElementById('nav-subtitle');
+      if (navSub) {
+        navSub.textContent = identityData.sekolahNama
+          ? `${identityData.sekolahNama} • ${identityData.semester}`
+          : `Semester ${identityData.semester} • TP ${identityData.tahunPelajaran}`;
+      }
+    }
+
+    function saveIdentityExplicit() {
+      autoSaveIdentity();
+      showToast('Identitas Guru, Kepala Sekolah & Administrasi berhasil disimpan!', 'success');
+    }
+
+    function saveIdentityAndContinue() {
+      autoSaveIdentity();
+      showToast('Identitas tersimpan. Silakan pilih Kelas & Rombel.', 'success');
+      renderClassesGrid();
+      navigateTo('classes');
+    }
+
+    // =========================================================================
+    // 5. CLASS & ROMBEL SELECTION (PAGE 3)
+    // =========================================================================
+    function loadRombelsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ROMBELS);
+        if (raw) rombelMap = { ...DEFAULT_ROMBELS, ...JSON.parse(raw) };
+      } catch (e) { console.error(e); }
+    }
+
+    function saveRombelsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.ROMBELS, JSON.stringify(rombelMap));
+    }
+
+    function getClassStorageKey(grade, rombel) {
+      return `${STORAGE_KEYS.CLASS_PREFIX}${grade}_${encodeURIComponent(rombel)}`;
+    }
+
+    function getSavedStudentCount(grade, rombel) {
+      try {
+        const raw = localStorage.getItem(getClassStorageKey(grade, rombel));
+        if (!raw) return 0;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed.students) ? parsed.students.length : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function renderClassesGrid() {
+      const grid = document.getElementById('classes-grid');
+      const themes = [
+        { grade: 1, title: 'Kelas 1', grad: 'from-emerald-400 to-teal-600', border: 'border-emerald-400', badge: 'bg-emerald-100 text-emerald-800', btn: 'btn-emerald', icon: 'fa-seedling' },
+        { grade: 2, title: 'Kelas 2', grad: 'from-blue-400 to-indigo-600', border: 'border-blue-400', badge: 'bg-blue-100 text-blue-800', btn: 'btn-royal', icon: 'fa-star-and-crescent' },
+        { grade: 3, title: 'Kelas 3', grad: 'from-amber-400 to-orange-500', border: 'border-amber-400', badge: 'bg-amber-100 text-amber-800', btn: 'btn-gold', icon: 'fa-book-open-reader' },
+        { grade: 4, title: 'Kelas 4', grad: 'from-rose-400 to-pink-600', border: 'border-rose-400', badge: 'bg-rose-100 text-rose-800', btn: 'btn-coral', icon: 'fa-mosque' },
+        { grade: 5, title: 'Kelas 5', grad: 'from-violet-500 to-purple-700', border: 'border-violet-400', badge: 'bg-violet-100 text-violet-800', btn: 'btn-violet', icon: 'fa-kaaba' },
+        { grade: 6, title: 'Kelas 6', grad: 'from-cyan-500 to-blue-700', border: 'border-cyan-400', badge: 'bg-cyan-100 text-cyan-800', btn: 'btn-royal', icon: 'fa-graduation-cap' }
+      ];
+
+      grid.innerHTML = themes.map(t => {
+        const list = rombelMap[t.grade] || [String(t.grade)];
+        const rombelPills = list.map((r, idx) => {
+          const count = getSavedStudentCount(t.grade, r);
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition">
+              <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                <input type="radio" name="rombel-radio-${t.grade}" value="${escapeHtml(r)}" ${idx === 0 ? 'checked' : ''} class="w-4 h-4 text-emerald-600 focus:ring-emerald-500" />
+                <span class="font-extrabold text-sm text-slate-800">Rombel ${escapeHtml(r)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${count > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                  ${count} Siswa
+                </span>
+              </label>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="openEditRombelModal(${t.grade}, ${idx})" class="p-1.5 text-blue-600 hover:bg-blue-100 rounded-lg transition" title="Edit Nama Rombel">
+                  <i class="fa-solid fa-pen text-xs"></i>
+                </button>
+                ${list.length > 1 ? `
+                  <button type="button" onclick="deleteRombel(${t.grade}, ${idx})" class="p-1.5 text-rose-600 hover:bg-rose-100 rounded-lg transition" title="Hapus Rombel">
+                    <i class="fa-solid fa-trash text-xs"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="pixar-card pixar-card-hover p-6 border-t-8 ${t.border} flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${t.grad} text-white flex items-center justify-center text-2xl shadow-lg">
+                    <i class="fa-solid ${t.icon}"></i>
+                  </div>
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full ${t.badge} text-[11px] font-extrabold uppercase">Jenjang SD</span>
+                    <h3 class="text-xl font-extrabold text-slate-800">${t.title}</h3>
+                  </div>
+                </div>
+                <span class="text-3xl font-black text-slate-200 select-none">0${t.grade}</span>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-slate-600 uppercase">Pilih Rombongan Belajar:</span>
+                  <span class="text-[11px] font-semibold text-slate-400">${list.length} Rombel</span>
+                </div>
+                <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                  ${rombelPills}
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <div class="flex items-center gap-2">
+                  <input type="text" id="new-rombel-input-${t.grade}" placeholder="Nama rombel baru (mis: ${t.grade}B)..." onkeydown="if(event.key==='Enter') addRombel(${t.grade})" class="pixar-input flex-1 px-3 py-2 text-xs font-semibold text-slate-800" />
+                  <button type="button" onclick="addRombel(${t.grade})" class="btn-3d btn-slate px-3 py-2 text-xs">
+                    <i class="fa-solid fa-plus text-emerald-600"></i>
+                    <span>Tambah</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="enterSelectedClass(${t.grade})" class="btn-3d ${t.btn} w-full py-3.5 px-5 text-sm">
+              <i class="fa-solid fa-door-open"></i>
+              <span>MASUK KELAS</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addRombel(grade) {
+      const input = document.getElementById(`new-rombel-input-${grade}`);
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Masukkan nama rombongan belajar terlebih dahulu.', 'warning');
+        input.focus();
+        return;
+      }
+      if (!rombelMap[grade]) rombelMap[grade] = [];
+      if (rombelMap[grade].some(r => r.toLowerCase() === val.toLowerCase())) {
+        showToast(`Rombel "${val}" sudah ada pada Kelas ${grade}.`, 'warning');
+        return;
+      }
+      rombelMap[grade].push(val);
+      saveRombelsToStorage();
+      renderClassesGrid();
+      showToast(`Rombel "${val}" berhasil ditambahkan ke Kelas ${grade}.`, 'success');
+    }
+
+    function openEditRombelModal(grade, idx) {
+      document.getElementById('edit-rombel-grade').value = grade;
+      document.getElementById('edit-rombel-idx').value = idx;
+      document.getElementById('edit-rombel-name-input').value = rombelMap[grade][idx];
+      document.getElementById('edit-rombel-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('edit-rombel-name-input').focus(), 50);
+    }
+
+    function closeEditRombelModal() {
+      document.getElementById('edit-rombel-modal').classList.add('hidden');
+    }
+
+    function saveEditedRombel() {
+      const grade = parseInt(document.getElementById('edit-rombel-grade').value, 10);
+      const idx = parseInt(document.getElementById('edit-rombel-idx').value, 10);
+      const trimmed = document.getElementById('edit-rombel-name-input').value.trim();
+      const oldName = rombelMap[grade][idx];
+
+      if (!trimmed) {
+        showToast('Nama rombel tidak boleh kosong.', 'warning');
+        return;
+      }
+      if (trimmed === oldName) {
+        closeEditRombelModal();
+        return;
+      }
+      if (rombelMap[grade].some((r, i) => i !== idx && r.toLowerCase() === trimmed.toLowerCase())) {
+        showToast(`Nama rombel "${trimmed}" sudah digunakan.`, 'error');
+        return;
+      }
+
+      const oldKey = getClassStorageKey(grade, oldName);
+      const newKey = getClassStorageKey(grade, trimmed);
+      const existingData = localStorage.getItem(oldKey);
+      if (existingData) {
+        localStorage.setItem(newKey, existingData);
+        localStorage.removeItem(oldKey);
+      }
+
+      rombelMap[grade][idx] = trimmed;
+      saveRombelsToStorage();
+      closeEditRombelModal();
+      renderClassesGrid();
+      showToast(`Nama rombel diubah menjadi "${trimmed}".`, 'success');
+    }
+
+    function deleteRombel(grade, idx) {
+      const targetName = rombelMap[grade][idx];
+      openConfirmModal(
+        'Hapus Rombongan Belajar?',
+        `Apakah Anda yakin ingin menghapus Rombel "${targetName}" pada Kelas ${grade} beserta data nilainya?`,
+        () => {
+          localStorage.removeItem(getClassStorageKey(grade, targetName));
+          rombelMap[grade].splice(idx, 1);
+          saveRombelsToStorage();
+          renderClassesGrid();
+          showToast(`Rombel "${targetName}" telah dihapus.`, 'info');
+        }
+      );
+    }
+
+    function enterSelectedClass(grade) {
+      const radios = document.getElementsByName(`rombel-radio-${grade}`);
+      let chosen = rombelMap[grade][0] || String(grade);
+      for (const r of radios) {
+        if (r.checked) { chosen = r.value; break; }
+      }
+      activeGrade = grade;
+      activeRombel = chosen;
+      loadClassData(grade, chosen);
+      navigateTo('gradebook');
+      showToast(`Masuk ke Kelas ${grade} • Rombel ${chosen}`, 'success');
+    }
+
+    // =========================================================================
+    // 6. CLASS DATA, DYNAMIC EXCEL TEMPLATE/IMPORT & GRADEBOOK (PAGE 4)
+    // =========================================================================
+    function createDefaultClassData() {
+      const tempatTgl = `${identityData.tempat || 'Lumajang'}, ${formatIndonesianDate(identityData.tanggal)}`;
+      return {
+        phColumns: [
+          { id: 'ph1', label: 'PH 1' },
+          { id: 'ph2', label: 'PH 2' },
+          { id: 'ph3', label: 'PH 3' },
+          { id: 'ph4', label: 'PH 4' },
+          { id: 'ph5', label: 'PH 5' }
+        ],
+        students: [],
+        signatures: {
+          kepsekDataUrl: '',
+          guruDataUrl: '',
+          kepsekNama: identityData.kepsekNama || '',
+          kepsekNip: identityData.kepsekNip || '',
+          guruNama: identityData.guruNama || '',
+          guruNip: identityData.guruNip || '',
+          tempatTanggal: tempatTgl
+        }
+      };
+    }
+
+    function loadClassData(grade, rombel) {
+      const key = getClassStorageKey(grade, rombel);
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          activeClassData = {
+            ...createDefaultClassData(),
+            ...parsed,
+            signatures: {
+              ...createDefaultClassData().signatures,
+              ...(parsed.signatures || {})
+            }
+          };
+          if (!activeClassData.signatures.kepsekNama && identityData.kepsekNama) activeClassData.signatures.kepsekNama = identityData.kepsekNama;
+          if (!activeClassData.signatures.kepsekNip && identityData.kepsekNip) activeClassData.signatures.kepsekNip = identityData.kepsekNip;
+          if (!activeClassData.signatures.guruNama && identityData.guruNama) activeClassData.signatures.guruNama = identityData.guruNama;
+          if (!activeClassData.signatures.guruNip && identityData.guruNip) activeClassData.signatures.guruNip = identityData.guruNip;
+          if (!activeClassData.signatures.tempatTanggal) {
+            activeClassData.signatures.tempatTanggal = `${identityData.tempat || 'Lumajang'}, ${formatIndonesianDate(identityData.tanggal)}`;
+          }
+        } catch {
+          activeClassData = createDefaultClassData();
+        }
+      } else {
+        activeClassData = createDefaultClassData();
+      }
+
+      document.getElementById('gb-badge-icon').textContent = rombel;
+      document.getElementById('gb-school-label').textContent = identityData.sekolahNama || 'Sekolah Dasar';
+      document.getElementById('gb-class-title').textContent = `Kelas ${grade} • Rombel ${rombel}`;
+      document.getElementById('gb-meta-info').textContent = `Semester ${identityData.semester} • Tahun Pelajaran ${identityData.tahunPelajaran}`;
+
+      updateNextAbsenPlaceholder();
+      populateSignatureSection();
+      renderGradeTable();
+    }
+
+    function saveClassDataAuto() {
+      localStorage.setItem(getClassStorageKey(activeGrade, activeRombel), JSON.stringify(activeClassData));
+    }
+
+    function saveCurrentClassExplicit() {
+      saveSignatureMeta();
+      saveClassDataAuto();
+      renderClassesGrid();
+      showToast(`Data & Nilai Kelas ${activeGrade} (${activeRombel}) berhasil disimpan!`, 'success');
+    }
+
+    function updateNextAbsenPlaceholder() {
+      const maxAbsen = activeClassData.students.reduce((max, s) => Math.max(max, parseInt(s.absen, 10) || 0), 0);
+      document.getElementById('manual-absen-input').value = maxAbsen + 1;
+    }
+
+    // --- REVISI 1: UNDUH TEMPLATE EXCEL MENYESUAIKAN TABEL PENGOLAHAN NILAI RAPOR PAI ---
+    function downloadExcelTemplate() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Library SheetJS (Excel) belum termuat. Periksa koneksi internet Anda.', 'error');
+        return;
+      }
+
+      const phCols = activeClassData.phColumns;
+      const headers = [
+        'No',
+        'Nama Siswa',
+        ...phCols.map(c => c.label),
+        'STS',
+        'SAS',
+        'BTTQ',
+        'Jumlah Nilai',
+        'Rata-rata Nilai',
+        'Nilai Akhir Rapor',
+        'Predikat'
+      ];
+
+      // Bangun data AOA dengan 2 baris contoh + formula Excel otomatis
+      const aoa = [headers];
+      const phStartIdx = 2;
+      const phEndIdx = 2 + phCols.length - 1;
+      const stsIdx = phEndIdx + 1;
+      const sasIdx = stsIdx + 1;
+      const bttqIdx = sasIdx + 1;
+      const jmlIdx = bttqIdx + 1;
+      const avgIdx = jmlIdx + 1;
+      const akhirIdx = avgIdx + 1;
+
+      const phStartCol = colIndexToExcelLetter(phStartIdx);
+      const phEndCol = colIndexToExcelLetter(phEndIdx);
+      const stsCol = colIndexToExcelLetter(stsIdx);
+      const sasCol = colIndexToExcelLetter(sasIdx);
+      const bttqCol = colIndexToExcelLetter(bttqIdx);
+      const akhirCol = colIndexToExcelLetter(akhirIdx);
+
+      // 2 contoh siswa
+      const examples = [
+        { no: 1, nama: 'Ahmad Zaki Al-Fatih', phVals: phCols.map((_, i) => i === 2 ? 'X' : 88 + (i % 5)), sts: 90, sas: 92, bttq: 89 },
+        { no: 2, nama: 'Siti Aisyah Putri', phVals: phCols.map((_, i) => 85 + (i % 4)), sts: 86, sas: 88, bttq: 90 }
+      ];
+
+      examples.forEach((ex, idx) => {
+        const r = idx + 2; // Excel 1-indexed row (Row 1 is header)
+        const allRange = `${phStartCol}${r}:${bttqCol}${r}`;
+        const phRange = `${phStartCol}${r}:${phEndCol}${r}`;
+
+        aoa.push([
+          ex.no,
+          ex.nama,
+          ...ex.phVals,
+          ex.sts,
+          ex.sas,
+          ex.bttq,
+          { f: `IF(COUNT(${allRange})=0,"",SUM(${allRange}))` },
+          { f: `IF(COUNT(${allRange})=0,"",ROUND(AVERAGE(${allRange}),0))` },
+          { f: `IF(COUNT(${allRange})=0,"",ROUND(AVERAGE(IF(COUNT(${phRange})>0,ROUND(AVERAGE(${phRange}),0),""),${stsCol}${r},${sasCol}${r},${bttqCol}${r}),0))` },
+          { f: `IF(${akhirCol}${r}="","",IF(${akhirCol}${r}>=90,"A (Sangat Baik)",IF(${akhirCol}${r}>=80,"B (Baik)",IF(${akhirCol}${r}>=70,"C (Cukup)","D (Perlu Bimbingan)"))))` }
+        ]);
+      });
+
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+      // Lebar kolom rapi
+      ws['!cols'] = [
+        { wch: 6 },  // No
+        { wch: 32 }, // Nama Siswa
+        ...phCols.map(() => ({ wch: 9 })), // PH 1..N
+        { wch: 9 },  // STS
+        { wch: 9 },  // SAS
+        { wch: 9 },  // BTTQ
+        { wch: 13 }, // Jumlah Nilai
+        { wch: 15 }, // Rata-rata Nilai
+        { wch: 17 }, // Nilai Akhir Rapor
+        { wch: 20 }  // Predikat
+      ];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, `Template Kelas ${activeGrade} ${activeRombel}`.slice(0, 31));
+      XLSX.writeFile(wb, `Template_Nilai_PAI_Kelas_${activeGrade}_${activeRombel}.xlsx`);
+      showToast('Template Excel sesuai struktur Tabel Nilai Rapor PAI berhasil diunduh!', 'success');
+    }
+
+    function triggerExcelImport() {
+      const inp = document.getElementById('excel-file-input');
+      inp.value = '';
+      inp.click();
+    }
+
+    // --- PARSER IMPOR EXCEL CERDAS (Membaca No, Nama, sekaligus PH 1..N, STS, SAS, BTTQ) ---
+    function handleExcelImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          if (typeof XLSX === 'undefined') {
+            showToast('Library Excel belum termuat. Gunakan input manual.', 'error');
+            return;
+          }
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const aoa = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+
+          if (!aoa || aoa.length === 0) {
+            showToast('File Excel kosong.', 'warning');
+            return;
+          }
+
+          // Cari baris header secara otomatis (mengandung "Nama Siswa" atau "Nama")
+          let headerRowIdx = 0;
+          for (let r = 0; r < Math.min(aoa.length, 15); r++) {
+            const rowStr = aoa[r].map(c => String(c || '').trim().toLowerCase());
+            if (rowStr.some(c => c.includes('nama siswa') || c === 'nama')) {
+              headerRowIdx = r;
+              break;
+            }
+          }
+
+          const headerCells = aoa[headerRowIdx].map(c => String(c || '').trim());
+          const headerLower = headerCells.map(c => c.toLowerCase());
+
+          let colNo = headerLower.findIndex(c => c === 'no' || c === 'no.' || c.includes('absen') || c.includes('urut'));
+          let colNama = headerLower.findIndex(c => c.includes('nama'));
+          if (colNo === -1) colNo = 0;
+          if (colNama === -1) colNama = 1;
+
+          // Deteksi kolom PH, STS, SAS, BTTQ jika ada
+          const phColMap = []; // [{ colIdx, phId }]
+          activeClassData.phColumns.forEach((phCol, pIdx) => {
+            const targetLabel = phCol.label.toLowerCase().replace(/\s+/g, '');
+            const foundIdx = headerLower.findIndex(h => {
+              const norm = h.replace(/\s+/g, '');
+              return norm === targetLabel || norm === `ph${pIdx + 1}` || norm === `penilaianharian${pIdx + 1}`;
+            });
+            if (foundIdx !== -1) {
+              phColMap.push({ colIdx: foundIdx, phId: phCol.id });
+            }
+          });
+
+          const colSTS = headerLower.findIndex(h => h === 'sts' || h.includes('tengah semester'));
+          const colSAS = headerLower.findIndex(h => h === 'sas' || h.includes('akhir semester'));
+          const colBTTQ = headerLower.findIndex(h => h.includes('bttq'));
+
+          function parseVal(v) {
+            if (v === '' || v === null || v === undefined) return { val: '', crossed: false };
+            const s = String(v).trim();
+            if (s === '-' || s === '') return { val: '', crossed: false };
+            if (s.toUpperCase() === 'X' || s === '✕' || s === '×') return { val: '', crossed: true };
+            const num = Math.round(Number(s));
+            if (isNaN(num)) return { val: '', crossed: false };
+            return { val: Math.max(0, Math.min(100, num)), crossed: false };
+          }
+
+          let addedCount = 0;
+          let duplicateCount = 0;
+
+          for (let r = headerRowIdx + 1; r < aoa.length; r++) {
+            const row = aoa[r];
+            if (!row || row.length === 0) continue;
+
+            const rawNama = String(row[colNama] || '').trim();
+            if (!rawNama) continue;
+            // Skip footer rows like "Mengetahui," or "Kepala Sekolah" if user re-uploads exported Excel
+            if (/^(mengetahui|kepala sekolah|guru pendidikan|nip\.?)/i.test(rawNama)) break;
+
+            const isDuplicate = activeClassData.students.some(
+              s => s.nama.trim().toLowerCase() === rawNama.toLowerCase()
+            );
+            if (isDuplicate) {
+              duplicateCount++;
+              continue;
+            }
+
+            let absenNum = parseInt(row[colNo], 10);
+            if (isNaN(absenNum) || absenNum <= 0) {
+              absenNum = activeClassData.students.length + addedCount + 1;
+            }
+
+            const newStu = createNewStudentObj(absenNum, rawNama);
+
+            // Isi nilai PH jika tersedia di file Excel
+            phColMap.forEach(({ colIdx, phId }) => {
+              const parsed = parseVal(row[colIdx]);
+              if (parsed.crossed) {
+                newStu.phCrossed[phId] = true;
+                newStu.ph[phId] = '';
+              } else if (parsed.val !== '') {
+                newStu.ph[phId] = parsed.val;
+              }
+            });
+
+            if (colSTS !== -1) {
+              const p = parseVal(row[colSTS]);
+              if (p.val !== '') newStu.sts = p.val;
+            }
+            if (colSAS !== -1) {
+              const p = parseVal(row[colSAS]);
+              if (p.val !== '') newStu.sas = p.val;
+            }
+            if (colBTTQ !== -1) {
+              const p = parseVal(row[colBTTQ]);
+              if (p.val !== '') newStu.bttq = p.val;
+            }
+
+            activeClassData.students.push(newStu);
+            addedCount++;
+          }
+
+          activeClassData.students.sort((a, b) => (parseInt(a.absen, 10) || 0) - (parseInt(b.absen, 10) || 0));
+          saveClassDataAuto();
+          updateNextAbsenPlaceholder();
+          renderGradeTable();
+
+          if (addedCount > 0) {
+            showToast(`Berhasil mengimpor ${addedCount} siswa beserta nilainya${duplicateCount > 0 ? ` (${duplicateCount} duplikat dilewati)` : ''}!`, 'success');
+          } else {
+            showToast(`Tidak ada siswa baru ditambahkan (${duplicateCount} data ganda dilewati).`, 'warning');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal membaca file Excel. Pastikan format sesuai template.', 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // --- Manual Student CRUD ---
+    function createNewStudentObj(absen, nama) {
+      return {
+        id: 'stu_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+        absen: absen,
+        nama: nama,
+        ph: {},
+        phCrossed: {},
+        sts: '',
+        sas: '',
+        bttq: ''
+      };
+    }
+
+    function addManualStudent() {
+      const absenInput = document.getElementById('manual-absen-input');
+      const namaInput = document.getElementById('manual-nama-input');
+      const absen = parseInt(absenInput.value, 10) || (activeClassData.students.length + 1);
+      const nama = namaInput.value.trim();
+
+      if (!nama) {
+        showToast('Nama siswa tidak boleh kosong.', 'warning');
+        namaInput.focus();
+        return;
+      }
+
+      if (activeClassData.students.some(s => s.nama.trim().toLowerCase() === nama.toLowerCase())) {
+        showToast(`Siswa dengan nama "${nama}" sudah terdaftar di kelas ini.`, 'warning');
+        return;
+      }
+
+      activeClassData.students.push(createNewStudentObj(absen, nama));
+      activeClassData.students.sort((a, b) => (parseInt(a.absen, 10) || 0) - (parseInt(b.absen, 10) || 0));
+
+      namaInput.value = '';
+      saveClassDataAuto();
+      updateNextAbsenPlaceholder();
+      renderGradeTable();
+      showToast(`Siswa "${nama}" berhasil ditambahkan.`, 'success');
+    }
+
+    function openEditStudentModal(studentId) {
+      const stu = activeClassData.students.find(s => s.id === studentId);
+      if (!stu) return;
+      document.getElementById('edit-student-id').value = stu.id;
+      document.getElementById('edit-student-absen').value = stu.absen;
+      document.getElementById('edit-student-nama').value = stu.nama;
+      document.getElementById('edit-student-modal').classList.remove('hidden');
+    }
+
+    function closeEditStudentModal() {
+      document.getElementById('edit-student-modal').classList.add('hidden');
+    }
+
+    function saveEditedStudent() {
+      const id = document.getElementById('edit-student-id').value;
+      const newAbsen = parseInt(document.getElementById('edit-student-absen').value, 10);
+      const newNama = document.getElementById('edit-student-nama').value.trim();
+      if (!newNama) {
+        showToast('Nama siswa tidak boleh kosong.', 'warning');
+        return;
+      }
+      const stu = activeClassData.students.find(s => s.id === id);
+      if (stu) {
+        stu.absen = isNaN(newAbsen) || newAbsen < 1 ? stu.absen : newAbsen;
+        stu.nama = newNama;
+        activeClassData.students.sort((a, b) => (parseInt(a.absen, 10) || 0) - (parseInt(b.absen, 10) || 0));
+        saveClassDataAuto();
+        renderGradeTable();
+        showToast('Data siswa berhasil diperbarui.', 'success');
+      }
+      closeEditStudentModal();
+    }
+
+    function deleteStudent(studentId) {
+      const stu = activeClassData.students.find(s => s.id === studentId);
+      if (!stu) return;
+      openConfirmModal(
+        'Hapus Data Siswa?',
+        `Hapus siswa "${stu.nama}" (Absen ${stu.absen}) beserta seluruh nilainya?`,
+        () => {
+          activeClassData.students = activeClassData.students.filter(s => s.id !== studentId);
+          saveClassDataAuto();
+          updateNextAbsenPlaceholder();
+          renderGradeTable();
+          showToast(`Siswa "${stu.nama}" telah dihapus.`, 'info');
+        }
+      );
+    }
+
+    // --- Dynamic PH Columns ---
+    function addPHColumn() {
+      const nextNum = activeClassData.phColumns.length + 1;
+      activeClassData.phColumns.push({ id: 'ph_' + Date.now() + '_' + nextNum, label: `PH ${nextNum}` });
+      saveClassDataAuto();
+      renderGradeTable();
+      showToast(`Kolom Penilaian Harian (PH ${nextNum}) ditambahkan.`, 'success');
+    }
+
+    function removePHColumn(phId) {
+      if (activeClassData.phColumns.length <= 1) {
+        showToast('Minimal harus tersedia 1 kolom Penilaian Harian.', 'warning');
+        return;
+      }
+      const col = activeClassData.phColumns.find(c => c.id === phId);
+      openConfirmModal(
+        'Hapus Kolom Penilaian Harian?',
+        `Hapus kolom "${col ? col.label : 'PH'}" beserta nilai di dalamnya?`,
+        () => {
+          activeClassData.phColumns = activeClassData.phColumns.filter(c => c.id !== phId);
+          activeClassData.students.forEach(s => {
+            if (s.ph) delete s.ph[phId];
+            if (s.phCrossed) delete s.phCrossed[phId];
+          });
+          activeClassData.phColumns.forEach((c, idx) => {
+            if (/^PH \d+$/.test(c.label)) c.label = `PH ${idx + 1}`;
+          });
+          saveClassDataAuto();
+          renderGradeTable();
+          showToast('Kolom Penilaian Harian berhasil dihapus.', 'info');
+        }
+      );
+    }
+
+    // --- Grade Validation & Calculation ---
+    function getPredikatInfo(score) {
+      if (score === null || score === undefined || score === '' || isNaN(score)) {
+        return { code: '-', label: '-', full: '-', badgeClass: 'bg-slate-100 text-slate-500' };
+      }
+      const n = Math.round(Number(score));
+      if (n >= 90) return { code: 'A', label: 'Sangat Baik', full: 'A (Sangat Baik)', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+      if (n >= 80) return { code: 'B', label: 'Baik', full: 'B (Baik)', badgeClass: 'bg-blue-100 text-blue-800 border-blue-300' };
+      if (n >= 70) return { code: 'C', label: 'Cukup', full: 'C (Cukup)', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
+      return { code: 'D', label: 'Perlu Bimbingan', full: 'D (Perlu Bimbingan)', badgeClass: 'bg-rose-100 text-rose-800 border-rose-300' };
+    }
+
+    function calculateStudentGrades(student) {
+      let validPhScores = [];
+      activeClassData.phColumns.forEach(col => {
+        const isCrossed = student.phCrossed && student.phCrossed[col.id];
+        const rawVal = student.ph ? student.ph[col.id] : '';
+        if (!isCrossed && rawVal !== '' && rawVal !== null && rawVal !== undefined && !isNaN(Number(rawVal))) {
+          validPhScores.push(Math.round(Number(rawVal)));
+        }
+      });
+
+      const stsVal = (student.sts !== '' && student.sts !== null && student.sts !== undefined && !isNaN(Number(student.sts))) ? Math.round(Number(student.sts)) : null;
+      const sasVal = (student.sas !== '' && student.sas !== null && student.sas !== undefined && !isNaN(Number(student.sas))) ? Math.round(Number(student.sas)) : null;
+      const bttqVal = (student.bttq !== '' && student.bttq !== null && student.bttq !== undefined && !isNaN(Number(student.bttq))) ? Math.round(Number(student.bttq)) : null;
+
+      const avgPH = validPhScores.length > 0 ? Math.round(validPhScores.reduce((a, b) => a + b, 0) / validPhScores.length) : null;
+
+      const allScores = [...validPhScores];
+      if (stsVal !== null) allScores.push(stsVal);
+      if (sasVal !== null) allScores.push(sasVal);
+      if (bttqVal !== null) allScores.push(bttqVal);
+
+      const jumlahNilai = allScores.length > 0 ? allScores.reduce((a, b) => a + b, 0) : null;
+      const rataRataNilai = allScores.length > 0 ? Math.round(jumlahNilai / allScores.length) : null;
+
+      const raporComponents = [];
+      if (avgPH !== null) raporComponents.push(avgPH);
+      if (stsVal !== null) raporComponents.push(stsVal);
+      if (sasVal !== null) raporComponents.push(sasVal);
+      if (bttqVal !== null) raporComponents.push(bttqVal);
+
+      const nilaiAkhirRapor = raporComponents.length > 0
+        ? Math.round(raporComponents.reduce((a, b) => a + b, 0) / raporComponents.length)
+        : null;
+
+      return {
+        avgPH,
+        jumlahNilai,
+        rataRataNilai,
+        nilaiAkhirRapor,
+        finalPredikat: getPredikatInfo(nilaiAkhirRapor)
+      };
+    }
+
+    function sanitizeScoreInput(inputEl) {
+      const raw = inputEl.value.trim();
+      if (raw === '') return '';
+      let num = Math.round(Number(raw));
+      if (isNaN(num)) { inputEl.value = ''; return ''; }
+      if (num < 0) { num = 0; showToast('Nilai minimal adalah 0.', 'warning'); }
+      else if (num > 100) { num = 100; showToast('Nilai maksimal adalah 100.', 'warning'); }
+      inputEl.value = num;
+      return num;
+    }
+
+    function onPHScoreChange(studentId, phId, inputEl) {
+      const stu = activeClassData.students.find(s => s.id === studentId);
+      if (!stu) return;
+      const val = sanitizeScoreInput(inputEl);
+      if (!stu.ph) stu.ph = {};
+      stu.ph[phId] = val;
+      if (val !== '' && stu.phCrossed) stu.phCrossed[phId] = false;
+      saveClassDataAuto();
+      updateStudentRowComputedCells(stu);
+    }
+
+    function togglePHCross(studentId, phId) {
+      const stu = activeClassData.students.find(s => s.id === studentId);
+      if (!stu) return;
+      if (!stu.phCrossed) stu.phCrossed = {};
+      stu.phCrossed[phId] = !stu.phCrossed[phId];
+      if (stu.phCrossed[phId] && stu.ph) stu.ph[phId] = '';
+      saveClassDataAuto();
+      renderGradeTable();
+    }
+
+    function onSumatifScoreChange(studentId, field, inputEl) {
+      const stu = activeClassData.students.find(s => s.id === studentId);
+      if (!stu) return;
+      stu[field] = sanitizeScoreInput(inputEl);
+      saveClassDataAuto();
+      updateStudentRowComputedCells(stu);
+    }
+
+    function updateStudentRowComputedCells(stu) {
+      const calc = calculateStudentGrades(stu);
+      const jmlEl = document.getElementById(`cell-jml-${stu.id}`);
+      const avgEl = document.getElementById(`cell-avg-${stu.id}`);
+      const akhirEl = document.getElementById(`cell-akhir-${stu.id}`);
+      const predEl = document.getElementById(`cell-pred-${stu.id}`);
+
+      if (jmlEl) jmlEl.textContent = calc.jumlahNilai !== null ? calc.jumlahNilai : '-';
+      if (avgEl) avgEl.textContent = calc.rataRataNilai !== null ? calc.rataRataNilai : '-';
+      if (akhirEl) akhirEl.textContent = calc.nilaiAkhirRapor !== null ? calc.nilaiAkhirRapor : '-';
+      if (predEl) {
+        predEl.innerHTML = calc.nilaiAkhirRapor !== null
+          ? `<span class="inline-block px-2.5 py-1 rounded-xl border text-xs font-extrabold whitespace-nowrap ${calc.finalPredikat.badgeClass}">${calc.finalPredikat.full}</span>`
+          : `<span class="text-slate-400 font-bold">-</span>`;
+      }
+    }
+
+    function renderGradeTable() {
+      const thead = document.getElementById('grade-table-head');
+      const tbody = document.getElementById('grade-table-body');
+      const searchVal = (document.getElementById('student-search-input').value || '').trim().toLowerCase();
+
+      const phCols = activeClassData.phColumns;
+      const totalStudents = activeClassData.students.length;
+      document.getElementById('student-count-pill').textContent = `Total: ${totalStudents} Siswa`;
+
+      const phHeaderCells = phCols.map(col => `
+        <th class="bg-emerald-700 text-white border border-emerald-600 px-2 py-2 min-w-[96px]">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-extrabold text-xs">${escapeHtml(col.label)}</span>
+            ${phCols.length > 1 ? `
+              <button type="button" onclick="removePHColumn('${col.id}')" class="w-5 h-5 rounded-md bg-rose-500/80 hover:bg-rose-600 text-white flex items-center justify-center text-[10px]" title="Hapus ${escapeHtml(col.label)}">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            ` : ''}
+          </div>
+        </th>
+      `).join('');
+
+      thead.innerHTML = `
+        <tr class="text-xs uppercase tracking-wider">
+          <th colspan="2" class="sticky-col-1 bg-slate-800 text-white border border-slate-700 py-2.5 px-3 text-center font-extrabold">A. Identitas Siswa</th>
+          <th colspan="${phCols.length}" class="bg-emerald-800 text-white border border-emerald-700 py-2.5 px-3 text-center font-extrabold">B. Nilai Harian PAI</th>
+          <th colspan="3" class="bg-blue-800 text-white border border-blue-700 py-2.5 px-3 text-center font-extrabold">C. Nilai Sumatif</th>
+          <th colspan="4" class="bg-amber-600 text-white border border-amber-500 py-2.5 px-3 text-center font-extrabold">D. Hasil Pengolahan Otomatis</th>
+          <th rowspan="2" class="bg-slate-800 text-white border border-slate-700 py-2.5 px-3 text-center font-extrabold min-w-[90px]">Aksi</th>
+        </tr>
+        <tr class="text-xs">
+          <th class="sticky-col-1 bg-slate-700 text-white border border-slate-600 px-2 py-2.5 w-[56px] min-w-[56px] text-center font-extrabold">No.</th>
+          <th class="sticky-col-2 bg-slate-700 text-white border border-slate-600 px-3 py-2.5 min-w-[210px] text-left font-extrabold">Nama Siswa</th>
+          ${phHeaderCells}
+          <th class="bg-blue-700 text-white border border-blue-600 px-2.5 py-2 min-w-[85px] text-center font-extrabold">STS</th>
+          <th class="bg-blue-700 text-white border border-blue-600 px-2.5 py-2 min-w-[85px] text-center font-extrabold">SAS</th>
+          <th class="bg-blue-700 text-white border border-blue-600 px-2.5 py-2 min-w-[90px] text-center font-extrabold">BTTQ</th>
+          <th class="bg-amber-500 text-slate-950 border border-amber-400 px-2.5 py-2 min-w-[85px] text-center font-extrabold">Jumlah Nilai</th>
+          <th class="bg-amber-500 text-slate-950 border border-amber-400 px-2.5 py-2 min-w-[85px] text-center font-extrabold">Rata-rata Nilai</th>
+          <th class="bg-amber-500 text-slate-950 border border-amber-400 px-2.5 py-2 min-w-[95px] text-center font-extrabold">Nilai Akhir Rapor</th>
+          <th class="bg-amber-500 text-slate-950 border border-amber-400 px-3 py-2 min-w-[155px] text-center font-extrabold">Predikat</th>
+        </tr>
+      `;
+
+      const filtered = activeClassData.students.filter(s =>
+        !searchVal || s.nama.toLowerCase().includes(searchVal) || String(s.absen).includes(searchVal)
+      );
+
+      if (filtered.length === 0) {
+        const totalCols = 2 + phCols.length + 3 + 4 + 1;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${totalCols}" class="py-12 px-4 text-center text-slate-500">
+              <div class="max-w-md mx-auto space-y-2">
+                <i class="fa-solid fa-users-slash text-4xl text-slate-300"></i>
+                <p class="font-bold text-base text-slate-700">
+                  ${totalStudents === 0 ? 'Belum ada data siswa pada kelas ini.' : 'Tidak ditemukan siswa yang sesuai pencarian.'}
+                </p>
+                <p class="text-xs">
+                  ${totalStudents === 0 ? 'Silakan unggah file Excel atau tambahkan siswa secara manual pada panel di atas.' : 'Coba kata kunci pencarian lain.'}
+                </p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((stu, rowIdx) => {
+        const rowBg = rowIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+        const stickyBg = rowIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+        const calc = calculateStudentGrades(stu);
+
+        const phCellsHtml = phCols.map(col => {
+          const isCrossed = stu.phCrossed && stu.phCrossed[col.id];
+          const val = (stu.ph && stu.ph[col.id] !== undefined && stu.ph[col.id] !== null) ? stu.ph[col.id] : '';
+          return `
+            <td class="border border-slate-200 p-1.5 text-center align-middle">
+              <div class="flex items-center justify-center gap-1">
+                ${isCrossed ? `
+                  <div class="w-14 h-9 rounded-lg bg-rose-100 border border-rose-300 text-rose-600 font-black flex items-center justify-center select-none" title="Tidak mengikuti / dikosongkan (tidak dihitung nol)">✕</div>
+                ` : `
+                  <input type="number" min="0" max="100" step="1" value="${val}" onchange="onPHScoreChange('${stu.id}', '${col.id}', this)" placeholder="-" class="w-14 h-9 text-center font-bold text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" />
+                `}
+                <button type="button" onclick="togglePHCross('${stu.id}', '${col.id}')" class="w-6 h-9 rounded-lg border text-[11px] font-bold flex items-center justify-center transition ${isCrossed ? 'bg-rose-600 text-white border-rose-700' : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-rose-50 hover:text-rose-600'}" title="${isCrossed ? 'Aktifkan kembali input angka' : 'Beri tanda silang (✕) jika tidak digunakan'}">✕</button>
+              </div>
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="${rowBg} hover:bg-emerald-50/40 transition">
+            <td class="sticky-col-1 ${stickyBg} border border-slate-200 px-2 py-2 text-center font-extrabold text-slate-700">${escapeHtml(stu.absen)}</td>
+            <td class="sticky-col-2 ${stickyBg} border border-slate-200 px-3 py-2 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(stu.nama)}</td>
+            ${phCellsHtml}
+            <td class="border border-slate-200 p-1.5 text-center">
+              <input type="number" min="0" max="100" step="1" value="${stu.sts !== undefined && stu.sts !== null ? stu.sts : ''}" onchange="onSumatifScoreChange('${stu.id}', 'sts', this)" placeholder="-" class="w-16 h-9 text-center font-bold text-slate-800 bg-blue-50/40 border border-blue-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+            </td>
+            <td class="border border-slate-200 p-1.5 text-center">
+              <input type="number" min="0" max="100" step="1" value="${stu.sas !== undefined && stu.sas !== null ? stu.sas : ''}" onchange="onSumatifScoreChange('${stu.id}', 'sas', this)" placeholder="-" class="w-16 h-9 text-center font-bold text-slate-800 bg-blue-50/40 border border-blue-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+            </td>
+            <td class="border border-slate-200 p-1.5 text-center">
+              <input type="number" min="0" max="100" step="1" value="${stu.bttq !== undefined && stu.bttq !== null ? stu.bttq : ''}" onchange="onSumatifScoreChange('${stu.id}', 'bttq', this)" placeholder="-" class="w-16 h-9 text-center font-bold text-slate-800 bg-blue-50/40 border border-blue-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
+            </td>
+            <td id="cell-jml-${stu.id}" class="border border-slate-200 px-2.5 py-2 text-center font-bold text-slate-800 bg-amber-50/40">${calc.jumlahNilai !== null ? calc.jumlahNilai : '-'}</td>
+            <td id="cell-avg-${stu.id}" class="border border-slate-200 px-2.5 py-2 text-center font-bold text-slate-800 bg-amber-50/40">${calc.rataRataNilai !== null ? calc.rataRataNilai : '-'}</td>
+            <td id="cell-akhir-${stu.id}" class="border border-slate-200 px-2.5 py-2 text-center font-black text-base text-emerald-800 bg-amber-50/70">${calc.nilaiAkhirRapor !== null ? calc.nilaiAkhirRapor : '-'}</td>
+            <td id="cell-pred-${stu.id}" class="border border-slate-200 px-2.5 py-2 text-center bg-amber-50/40">
+              ${calc.nilaiAkhirRapor !== null
+                ? `<span class="inline-block px-2.5 py-1 rounded-xl border text-xs font-extrabold whitespace-nowrap ${calc.finalPredikat.badgeClass}">${calc.finalPredikat.full}</span>`
+                : `<span class="text-slate-400 font-bold">-</span>`}
+            </td>
+            <td class="border border-slate-200 px-2 py-2 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="openEditStudentModal('${stu.id}')" class="p-2 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 transition" title="Edit Siswa">
+                  <i class="fa-solid fa-pen-to-square text-xs"></i>
+                </button>
+                <button type="button" onclick="deleteStudent('${stu.id}')" class="p-2 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 transition" title="Hapus Siswa">
+                  <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. DIGITAL SIGNATURE PAD
+    // =========================================================================
+    function initSignatureCanvases() {
+      setupSingleCanvas('kepsek', 'sig-canvas-kepsek');
+      setupSingleCanvas('guru', 'sig-canvas-guru');
+    }
+
+    function setupSingleCanvas(role, canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#0f172a';
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        sigHistory[role].push(canvas.toDataURL());
+        if (sigHistory[role].length > 20) sigHistory[role].shift();
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        if (!drawing) return;
+        drawing = false;
+        ctx.closePath();
+        persistCanvasDataUrl(role, canvas);
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function persistCanvasDataUrl(role, canvas) {
+      const dataUrl = canvas.toDataURL('image/png');
+      if (role === 'kepsek') activeClassData.signatures.kepsekDataUrl = dataUrl;
+      else activeClassData.signatures.guruDataUrl = dataUrl;
+      saveClassDataAuto();
+    }
+
+    function clearSignature(role) {
+      const canvas = document.getElementById(role === 'kepsek' ? 'sig-canvas-kepsek' : 'sig-canvas-guru');
+      const ctx = canvas.getContext('2d');
+      sigHistory[role].push(canvas.toDataURL());
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (role === 'kepsek') activeClassData.signatures.kepsekDataUrl = '';
+      else activeClassData.signatures.guruDataUrl = '';
+      saveClassDataAuto();
+      showToast('Tanda tangan dihapus.', 'info');
+    }
+
+    function undoSignature(role) {
+      const canvas = document.getElementById(role === 'kepsek' ? 'sig-canvas-kepsek' : 'sig-canvas-guru');
+      const ctx = canvas.getContext('2d');
+      if (sigHistory[role].length === 0) { clearSignature(role); return; }
+      const prevDataUrl = sigHistory[role].pop();
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        persistCanvasDataUrl(role, canvas);
+      };
+      img.src = prevDataUrl;
+      showToast('Goresan tanda tangan terakhir diurungkan.', 'info');
+    }
+
+    function populateSignatureSection() {
+      const sig = activeClassData.signatures;
+      document.getElementById('sign-kepsek-nama').value = sig.kepsekNama || identityData.kepsekNama || '';
+      document.getElementById('sign-kepsek-nip').value = sig.kepsekNip || identityData.kepsekNip || '';
+      document.getElementById('sign-guru-nama').value = sig.guruNama || identityData.guruNama || '';
+      document.getElementById('sign-guru-nip').value = sig.guruNip || identityData.guruNip || '';
+      document.getElementById('sign-tempat-tanggal').value = sig.tempatTanggal || `${identityData.tempat || 'Lumajang'}, ${formatIndonesianDate(identityData.tanggal)}`;
+      sigHistory.kepsek = [];
+      sigHistory.guru = [];
+      drawDataUrlOnCanvas('sig-canvas-kepsek', sig.kepsekDataUrl);
+      drawDataUrlOnCanvas('sig-canvas-guru', sig.guruDataUrl);
+    }
+
+    function drawDataUrlOnCanvas(canvasId, dataUrl) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      img.src = dataUrl;
+    }
+
+    function saveSignatureMeta() {
+      activeClassData.signatures.kepsekNama = document.getElementById('sign-kepsek-nama').value;
+      activeClassData.signatures.kepsekNip = document.getElementById('sign-kepsek-nip').value;
+      activeClassData.signatures.guruNama = document.getElementById('sign-guru-nama').value;
+      activeClassData.signatures.guruNip = document.getElementById('sign-guru-nip').value;
+      activeClassData.signatures.tempatTanggal = document.getElementById('sign-tempat-tanggal').value;
+      saveClassDataAuto();
+    }
+
+    // =========================================================================
+    // 8. REVISI 2: PRATINJAU AUTO-FIT PAS & PENUH 1 LEMBAR KERTAS SAJA
+    // =========================================================================
+    function openPreviewPage() {
+      saveSignatureMeta();
+      saveClassDataAuto();
+      navigateTo('preview');
+      renderPreviewSinglePage();
+      setPreviewZoomAutoFitScreen();
+    }
+
+    function getPaperDimensions(paperKey) {
+      // 96 DPI: 1 mm = 3.7795275591 px
+      const map = {
+        'A4-portrait':  { wMm: 210, hMm: 297, wPx: 794,  hPx: 1123, orientation: 'portrait',  label: 'A4 Portrait' },
+        'A4-landscape': { wMm: 297, hMm: 210, wPx: 1123, hPx: 794,  orientation: 'landscape', label: 'A4 Landscape' },
+        'F4-portrait':  { wMm: 215, hMm: 330, wPx: 813,  hPx: 1247, orientation: 'portrait',  label: 'F4 Portrait' },
+        'F4-landscape': { wMm: 330, hMm: 215, wPx: 1247, hPx: 813,  orientation: 'landscape', label: 'F4 Landscape' }
+      };
+      return map[paperKey] || map['A4-landscape'];
+    }
+
+    function renderPreviewSinglePage() {
+      const paperKey = document.getElementById('paper-size-select').value;
+      const dim = getPaperDimensions(paperKey);
+      const container = document.getElementById('print-sheets-container');
+
+      // Update dynamic @media print rule for exact 1-page print
+      document.getElementById('dynamicPrintPageStyle').innerHTML = `
+        @media print {
+          @page {
+            size: ${dim.wMm}mm ${dim.hMm}mm;
+            margin: 0;
+          }
+          .paper-sheet {
+            width: ${dim.wMm}mm !important;
+            height: ${dim.hMm}mm !important;
+          }
+        }
+      `;
+
+      const students = activeClassData.students;
+      const phCols = activeClassData.phColumns;
+      const sig = activeClassData.signatures;
+
+      const kepsekNama = sig.kepsekNama || identityData.kepsekNama || '........................................';
+      const kepsekNip = sig.kepsekNip || identityData.kepsekNip || '..................................';
+      const guruNama = sig.guruNama || identityData.guruNama || '........................................';
+      const guruNip = sig.guruNip || identityData.guruNip || '..................................';
+      const tempatTgl = sig.tempatTanggal || `${identityData.tempat || 'Lumajang'}, ${formatIndonesianDate(identityData.tanggal)}`;
+
+      const phThs = phCols.map(c => `<th>${escapeHtml(c.label)}</th>`).join('');
+      const totalCols = 2 + phCols.length + 3 + 4;
+
+      const bodyRows = students.length === 0 ? `
+        <tr>
+          <td colspan="${totalCols}" style="text-align:center; padding: 24px; color: #64748b;">
+            Belum ada data siswa pada kelas ini.
+          </td>
+        </tr>
+      ` : students.map(stu => {
+        const calc = calculateStudentGrades(stu);
+        const phTds = phCols.map(c => {
+          const isCrossed = stu.phCrossed && stu.phCrossed[c.id];
+          const val = (stu.ph && stu.ph[c.id] !== undefined && stu.ph[c.id] !== '') ? stu.ph[c.id] : '';
+          return `<td style="text-align:center;">${isCrossed ? '✕' : (val !== '' ? val : '-')}</td>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td style="text-align:center; font-weight:bold;">${escapeHtml(stu.absen)}</td>
+            <td style="text-align:left; font-weight:bold;">${escapeHtml(stu.nama)}</td>
+            ${phTds}
+            <td style="text-align:center;">${stu.sts !== '' && stu.sts !== null ? stu.sts : '-'}</td>
+            <td style="text-align:center;">${stu.sas !== '' && stu.sas !== null ? stu.sas : '-'}</td>
+            <td style="text-align:center;">${stu.bttq !== '' && stu.bttq !== null ? stu.bttq : '-'}</td>
+            <td style="text-align:center; font-weight:bold;">${calc.jumlahNilai !== null ? calc.jumlahNilai : '-'}</td>
+            <td style="text-align:center; font-weight:bold;">${calc.rataRataNilai !== null ? calc.rataRataNilai : '-'}</td>
+            <td style="text-align:center; font-weight:bold; background:#f0fdf4 !important;">${calc.nilaiAkhirRapor !== null ? calc.nilaiAkhirRapor : '-'}</td>
+            <td style="text-align:center; font-weight:bold;">${calc.nilaiAkhirRapor !== null ? calc.finalPredikat.full : '-'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div id="single-paper-sheet" class="paper-sheet" style="width:${dim.wPx}px; height:${dim.hPx}px; padding: 28px 34px;">
+          <!-- TOP BLOCK: KOP & IDENTITAS -->
+          <div id="pv-header-block">
+            <div style="text-align: center; border-bottom: 3px double #0f172a; padding-bottom: 8px; margin-bottom: 10px;">
+              <div id="pv-title-main" style="font-size: 16px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase;">
+                REKAPITULASI NILAI RAPOR PENDIDIKAN AGAMA ISLAM (PAI)
+              </div>
+              <div id="pv-title-school" style="font-size: 14px; font-weight: bold; text-transform: uppercase; margin-top: 2px;">
+                ${escapeHtml(identityData.sekolahNama || 'SEKOLAH DASAR')}
+              </div>
+              <div id="pv-title-sub" style="font-size: 11.5px; margin-top: 2px;">
+                Semester ${escapeHtml(identityData.semester)} &bull; Tahun Pelajaran ${escapeHtml(identityData.tahunPelajaran)}
+              </div>
+            </div>
+
+            <table id="pv-meta-table" style="width: 100%; border: none; margin-bottom: 10px; font-size: 11.5px;">
+              <tr>
+                <td style="border: none; padding: 1.5px 4px; width: 16%; font-weight: bold;">Kelas / Rombel</td>
+                <td style="border: none; padding: 1.5px 4px; width: 34%;">: Kelas ${activeGrade} / ${escapeHtml(activeRombel)}</td>
+                <td style="border: none; padding: 1.5px 4px; width: 18%; font-weight: bold;">Semester</td>
+                <td style="border: none; padding: 1.5px 4px; width: 32%;">: ${escapeHtml(identityData.semester)}</td>
+              </tr>
+              <tr>
+                <td style="border: none; padding: 1.5px 4px; font-weight: bold;">Guru PAI</td>
+                <td style="border: none; padding: 1.5px 4px;">: ${escapeHtml(guruNama)}</td>
+                <td style="border: none; padding: 1.5px 4px; font-weight: bold;">Tahun Pelajaran</td>
+                <td style="border: none; padding: 1.5px 4px;">: ${escapeHtml(identityData.tahunPelajaran)}</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- MIDDLE BLOCK: TABEL NILAI PENUH -->
+          <div id="pv-table-wrap" style="flex: 1 1 auto; display: flex; flex-direction: column; justify-content: flex-start;">
+            <table id="pv-rapor-table" class="rapor-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="width: 30px;">No.</th>
+                  <th rowspan="2" style="min-width: 140px;">Nama Siswa</th>
+                  <th colspan="${phCols.length}">Nilai Harian PAI</th>
+                  <th colspan="3">Nilai Sumatif</th>
+                  <th colspan="4">Hasil Pengolahan</th>
+                </tr>
+                <tr>
+                  ${phThs}
+                  <th>STS</th>
+                  <th>SAS</th>
+                  <th>BTTQ</th>
+                  <th>Jumlah</th>
+                  <th>Rata-rata</th>
+                  <th>Nilai Akhir</th>
+                  <th style="min-width: 96px;">Predikat</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${bodyRows}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- BOTTOM BLOCK: PENGESAHAN & TANDA TANGAN -->
+          <div id="pv-sig-block" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div style="width: 44%; text-align: center;">
+              <div>Mengetahui,</div>
+              <div style="font-weight: bold;">Kepala Sekolah</div>
+              <div class="pv-sig-img-box" style="height: 64px; display: flex; align-items: center; justify-content: center; margin: 3px 0;">
+                ${sig.kepsekDataUrl ? `<img src="${sig.kepsekDataUrl}" style="max-height: 100%; max-width: 190px;" alt="TTD Kepala Sekolah" />` : ''}
+              </div>
+              <div style="font-weight: bold; text-decoration: underline;">${escapeHtml(kepsekNama)}</div>
+              <div>NIP. ${escapeHtml(kepsekNip)}</div>
+            </div>
+
+            <div style="width: 44%; text-align: center;">
+              <div>${escapeHtml(tempatTgl)}</div>
+              <div style="font-weight: bold;">Guru Pendidikan Agama Islam</div>
+              <div class="pv-sig-img-box" style="height: 64px; display: flex; align-items: center; justify-content: center; margin: 3px 0;">
+                ${sig.guruDataUrl ? `<img src="${sig.guruDataUrl}" style="max-height: 100%; max-width: 190px;" alt="TTD Guru PAI" />` : ''}
+              </div>
+              <div style="font-weight: bold; text-decoration: underline;">${escapeHtml(guruNama)}</div>
+              <div>NIP. ${escapeHtml(guruNip)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Jalankan mesin Auto-Fit 1 Lembar Penuh
+      fitPreviewToSinglePage(dim);
+    }
+
+    function fitPreviewToSinglePage(dim) {
+      const sheet = document.getElementById('single-paper-sheet');
+      const table = document.getElementById('pv-rapor-table');
+      const sigBlock = document.getElementById('pv-sig-block');
+      const sigBoxes = sheet.querySelectorAll('.pv-sig-img-box');
+      const metaTable = document.getElementById('pv-meta-table');
+      const titleMain = document.getElementById('pv-title-main');
+      const titleSchool = document.getElementById('pv-title-school');
+      const titleSub = document.getElementById('pv-title-sub');
+
+      if (!sheet || !table) return;
+
+      const studentCount = Math.max(1, activeClassData.students.length);
+
+      // Helper untuk menerapkan skala parameter tipografi & padding
+      function applyMetrics(fontPx, padY, padX, sigImgH, sheetPadY, sheetPadX, headerScale) {
+        sheet.style.padding = `${sheetPadY}px ${sheetPadX}px`;
+        titleMain.style.fontSize = `${Math.round(16 * headerScale)}px`;
+        titleSchool.style.fontSize = `${Math.round(14 * headerScale)}px`;
+        titleSub.style.fontSize = `${Math.round(11.5 * headerScale)}px`;
+        metaTable.style.fontSize = `${Math.max(8.5, 11.5 * headerScale)}px`;
+        sigBlock.style.fontSize = `${Math.max(8.5, Math.min(13, fontPx * 1.05))}px`;
+        sigBlock.style.marginTop = `${Math.max(6, Math.round(14 * headerScale))}px`;
+
+        sigBoxes.forEach(b => { b.style.height = `${sigImgH}px`; });
+
+        table.style.fontSize = `${fontPx}px`;
+        const cells = table.querySelectorAll('th, td');
+        cells.forEach(c => {
+          c.style.padding = `${padY}px ${padX}px`;
+        });
+      }
+
+      // Mulai dari ukuran besar jika siswa sedikit agar penuh, atau sedang jika banyak
+      let fontPx = studentCount <= 12 ? 13.5 : (studentCount <= 22 ? 11.5 : 10);
+      let padY = studentCount <= 12 ? 9 : (studentCount <= 22 ? 5.5 : 3.5);
+      let padX = dim.orientation === 'portrait' ? 3.5 : 5.5;
+      let sigImgH = studentCount <= 18 ? 68 : 54;
+      let sheetPadY = studentCount <= 20 ? 30 : 22;
+      let sheetPadX = dim.orientation === 'portrait' ? 28 : 34;
+      let headerScale = studentCount <= 22 ? 1.0 : 0.9;
+
+      applyMetrics(fontPx, padY, padX, sigImgH, sheetPadY, sheetPadX, headerScale);
+
+      // 1. Jika konten MELUBER (tinggi > halaman atau lebar > halaman), kecilkan bertahap sampai PAS 100%
+      let safety = 0;
+      while ((sheet.scrollHeight > sheet.clientHeight + 1 || sheet.scrollWidth > sheet.clientWidth + 1) && safety < 45) {
+        safety++;
+        if (sheet.scrollHeight > sheet.clientHeight + 1) {
+          if (padY > 1.5) padY = Math.max(1.2, padY - 0.6);
+          else if (fontPx > 6.8) fontPx = Math.max(6.8, fontPx - 0.4);
+          if (sigImgH > 34) sigImgH = Math.max(34, sigImgH - 2.5);
+          if (sheetPadY > 14) sheetPadY = Math.max(14, sheetPadY - 1.5);
+          if (headerScale > 0.72) headerScale = Math.max(0.72, headerScale - 0.03);
+        }
+        if (sheet.scrollWidth > sheet.clientWidth + 1) {
+          if (padX > 1.5) padX = Math.max(1.5, padX - 0.5);
+          if (fontPx > 6.5) fontPx = Math.max(6.5, fontPx - 0.35);
+          if (sheetPadX > 16) sheetPadX = Math.max(16, sheetPadX - 2);
+        }
+        applyMetrics(fontPx, padY, padX, sigImgH, sheetPadY, sheetPadX, headerScale);
+      }
+
+      // 2. Jika masih ada ruang kosong terlalu banyak (> 14% tinggi kertas), perbesar padding baris secara proporsional agar tampak PENUH & SEIMBANG
+      const freeHeight = sheet.clientHeight - (document.getElementById('pv-header-block').offsetHeight + table.offsetHeight + sigBlock.offsetHeight + sheetPadY * 2 + 16);
+      if (freeHeight > 40 && studentCount > 0) {
+        const totalRows = studentCount + 2;
+        const extraPadPerRow = Math.min(10, Math.floor((freeHeight * 0.62) / (totalRows * 2)));
+        if (extraPadPerRow >= 1) {
+          padY += extraPadPerRow;
+          applyMetrics(fontPx, padY, padX, Math.min(82, sigImgH + 10), sheetPadY, sheetPadX, headerScale);
+          // Pastikan tidak meluber setelah diperbesar
+          while (sheet.scrollHeight > sheet.clientHeight + 1 && padY > 1.5) {
+            padY -= 0.5;
+            applyMetrics(fontPx, padY, padX, sigImgH, sheetPadY, sheetPadX, headerScale);
+          }
+        }
+      }
+
+      const ptApprox = (fontPx * 0.75).toFixed(1);
+      const badge = document.getElementById('autofit-status-badge');
+      if (badge) {
+        badge.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i><span>Auto-Fit: Pas 1 Lembar Penuh (${dim.label}) • Font ${ptApprox}pt</span>`;
+      }
+    }
+
+    function adjustPreviewZoom(delta) {
+      currentPreviewZoom = Math.max(0.45, Math.min(1.3, +(currentPreviewZoom + delta).toFixed(2)));
+      applyPreviewZoom();
+    }
+
+    function setPreviewZoomAutoFitScreen() {
+      const paperKey = document.getElementById('paper-size-select').value;
+      const dim = getPaperDimensions(paperKey);
+      const stage = document.getElementById('preview-zoom-stage');
+      const availW = (stage ? stage.clientWidth : window.innerWidth) - 32;
+      currentPreviewZoom = Math.min(1.0, Math.max(0.45, +(availW / dim.wPx).toFixed(2)));
+      applyPreviewZoom();
+    }
+
+    function applyPreviewZoom() {
+      const wrapper = document.getElementById('preview-zoom-wrapper');
+      const sheet = document.getElementById('single-paper-sheet');
+      const label = document.getElementById('preview-zoom-label');
+      if (wrapper && sheet) {
+        wrapper.style.transform = `scale(${currentPreviewZoom})`;
+        // Sesuaikan tinggi wrapper agar tidak menyisakan ruang kosong di bawah saat zoom < 1
+        wrapper.style.height = `${Math.round(sheet.offsetHeight * currentPreviewZoom)}px`;
+      }
+      if (label) label.textContent = `${Math.round(currentPreviewZoom * 100)}%`;
+    }
+
+    // =========================================================================
+    // 9. EXPORT FUNCTIONS (JPG, WORD .DOCX via JSZip, PDF, EXCEL .XLSX & PRINT)
+    // =========================================================================
+    function setLoading(show, text = 'Memproses dokumen...') {
+      const ov = document.getElementById('loading-overlay');
+      document.getElementById('loading-text').textContent = text;
+      if (show) ov.classList.remove('hidden');
+      else ov.classList.add('hidden');
+    }
+
+    function openPostDownloadModal(type, title, desc, images = [], blobUrl = null, fileName = '') {
+      lastExportResult = { type, title, images, blobUrl, fileName };
+      document.getElementById('post-download-desc').textContent = desc;
+      document.getElementById('post-download-modal').classList.remove('hidden');
+    }
+
+    function closePostDownloadModal() {
+      document.getElementById('post-download-modal').classList.add('hidden');
+    }
+
+    function viewDownloadedResult() {
+      closePostDownloadModal();
+      const viewer = document.getElementById('doc-viewer-modal');
+      const body = document.getElementById('doc-viewer-body');
+      document.getElementById('doc-viewer-title').textContent = lastExportResult.title;
+
+      if (lastExportResult.images && lastExportResult.images.length > 0) {
+        body.innerHTML = lastExportResult.images.map((src, i) => `
+          <div class="bg-white p-2 rounded-xl shadow-2xl max-w-full">
+            <div class="text-xs font-bold text-slate-600 px-2 py-1">Hasil Dokumen — 1 Lembar Penuh</div>
+            <img src="${src}" class="max-w-full h-auto border border-slate-200" alt="Halaman ${i + 1}" />
+          </div>
+        `).join('');
+      } else {
+        const iconClass = lastExportResult.type === 'excel' ? 'fa-file-excel text-emerald-600' : 'fa-file-word text-blue-600';
+        body.innerHTML = `
+          <div class="pixar-card p-8 max-w-lg text-center space-y-4">
+            <i class="fa-solid ${iconClass} text-5xl"></i>
+            <h4 class="text-lg font-extrabold text-slate-800">${escapeHtml(lastExportResult.fileName)}</h4>
+            <p class="text-sm text-slate-600">File dokumen telah berhasil diunduh ke perangkat Anda dan siap dibuka atau diedit.</p>
+            ${lastExportResult.blobUrl ? `<a href="${lastExportResult.blobUrl}" download="${escapeHtml(lastExportResult.fileName)}" class="btn-3d btn-royal px-5 py-2.5 text-xs">Unduh Ulang File</a>` : ''}
+          </div>
+        `;
+      }
+      viewer.classList.remove('hidden');
+    }
+
+    function closeDocViewer() {
+      document.getElementById('doc-viewer-modal').classList.add('hidden');
+    }
+
+    // Helper: Capture single paper sheet at full 1:1 resolution (temporarily resetting screen zoom)
+    async function captureSingleSheetCanvas(scale = 2.5) {
+      const wrapper = document.getElementById('preview-zoom-wrapper');
+      const sheet = document.getElementById('single-paper-sheet');
+      const savedTransform = wrapper.style.transform;
+      const savedHeight = wrapper.style.height;
+      wrapper.style.transform = 'none';
+      wrapper.style.height = 'auto';
+
+      const canvas = await html2canvas(sheet, {
+        scale: scale,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        width: sheet.offsetWidth,
+        height: sheet.offsetHeight
+      });
+
+      wrapper.style.transform = savedTransform;
+      wrapper.style.height = savedHeight;
+      return canvas;
+    }
+
+    // --- 1) UNDUH JPG ---
+    async function exportToJPG() {
+      if (typeof html2canvas === 'undefined') {
+        showToast('Library html2canvas belum termuat.', 'error');
+        return;
+      }
+      setLoading(true, 'Menghasilkan gambar JPG resolusi tinggi (1 Lembar Penuh)...');
+      try {
+        const paperKey = document.getElementById('paper-size-select').value;
+        const canvas = await captureSingleSheetCanvas(3);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
+        const fileName = `Rapor_PAI_Kelas_${activeGrade}_${activeRombel}_${paperKey}.jpg`;
+
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = dataUrl;
+        link.click();
+
+        setLoading(false);
+        openPostDownloadModal(
+          'jpg',
+          `Hasil Unduhan JPG — Kelas ${activeGrade} (${activeRombel})`,
+          `Gambar JPG kualitas tinggi (pas 1 lembar ${paperKey}) berhasil diunduh.`,
+          [dataUrl],
+          null,
+          fileName
+        );
+      } catch (err) {
+        console.error(err);
+        setLoading(false);
+        showToast('Gagal mengekspor JPG.', 'error');
+      }
+    }
+
+    // --- 2) UNDUH PDF ---
+    async function exportToPDF() {
+      if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+        showToast('Library PDF belum termuat. Gunakan Cetak Langsung -> Simpan sebagai PDF.', 'warning');
+        return;
+      }
+      setLoading(true, 'Menyusun dokumen PDF siap cetak (1 Lembar Penuh)...');
+      try {
+        const paperKey = document.getElementById('paper-size-select').value;
+        const dim = getPaperDimensions(paperKey);
+        const { jsPDF } = window.jspdf;
+
+        const canvas = await captureSingleSheetCanvas(2.6);
+        const imgData = canvas.toDataURL('image/jpeg', 0.96);
+
+        const pdf = new jsPDF({
+          orientation: dim.orientation,
+          unit: 'mm',
+          format: [dim.wMm, dim.hMm]
+        });
+        pdf.addImage(imgData, 'JPEG', 0, 0, dim.wMm, dim.hMm);
+
+        const fileName = `Rapor_PAI_Kelas_${activeGrade}_${activeRombel}_${paperKey}.pdf`;
+        const blobUrl = URL.createObjectURL(pdf.output('blob'));
+        pdf.save(fileName);
+
+        setLoading(false);
+        openPostDownloadModal(
+          'pdf',
+          `Hasil Unduhan PDF — Kelas ${activeGrade} (${activeRombel})`,
+          `Dokumen PDF (${dim.label}, pas 1 lembar penuh) berhasil diunduh dan siap cetak.`,
+          [imgData],
+          blobUrl,
+          fileName
+        );
+      } catch (err) {
+        console.error(err);
+        setLoading(false);
+        showToast('Gagal mengekspor PDF.', 'error');
+      }
+    }
+
+    // --- 3) UNDUH WORD (.DOCX OOXML Asli via JSZip dengan Gambar TTD Tertanam) ---
+    async function exportToWord() {
+      if (typeof JSZip === 'undefined') {
+        showToast('Library JSZip belum termuat.', 'error');
+        return;
+      }
+      setLoading(true, 'Membangun dokumen Microsoft Word (.docx) 1 halaman penuh...');
+      try {
+        const paperKey = document.getElementById('paper-size-select').value;
+        const dim = getPaperDimensions(paperKey);
+        const fileName = `Rapor_PAI_Kelas_${activeGrade}_${activeRombel}_${paperKey}.docx`;
+
+        const phCols = activeClassData.phColumns;
+        const students = activeClassData.students;
+        const sig = activeClassData.signatures;
+
+        const kepsekNama = sig.kepsekNama || identityData.kepsekNama || '........................................';
+        const kepsekNip = sig.kepsekNip || identityData.kepsekNip || '..................................';
+        const guruNama = sig.guruNama || identityData.guruNama || '........................................';
+        const guruNip = sig.guruNip || identityData.guruNip || '..................................';
+        const tempatTgl = sig.tempatTanggal || `${identityData.tempat || 'Lumajang'}, ${formatIndonesianDate(identityData.tanggal)}`;
+
+        // Ukuran kertas dalam twips (1 mm = 56.6929 twips)
+        const wTwips = Math.round(dim.wMm * 56.6929);
+        const hTwips = Math.round(dim.hMm * 56.6929);
+        const orientAttr = dim.orientation === 'landscape' ? ' w:orient="landscape"' : '';
+
+        // Auto-fit font half-points (18 = 9pt) berdasarkan jumlah siswa agar pas 1 halaman di Word
+        const count = students.length;
+        const fontSz = count > 32 ? 14 : (count > 24 ? 16 : (count > 16 ? 18 : 20));
+        const cellPad = count > 28 ? 20 : (count > 18 ? 40 : 65);
+
+        const zip = new JSZip();
+
+        // Embedded Signature PNGs
+        const hasKepsekSig = !!(sig.kepsekDataUrl && sig.kepsekDataUrl.startsWith('data:image/png;base64,'));
+        const hasGuruSig = !!(sig.guruDataUrl && sig.guruDataUrl.startsWith('data:image/png;base64,'));
+
+        let relsExtra = '';
+        if (hasKepsekSig) {
+          zip.file('word/media/sig_kepsek.png', sig.kepsekDataUrl.split(',')[1], { base64: true });
+          relsExtra += `<Relationship Id="rIdSig1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/sig_kepsek.png"/>`;
+        }
+        if (hasGuruSig) {
+          zip.file('word/media/sig_guru.png', sig.guruDataUrl.split(',')[1], { base64: true });
+          relsExtra += `<Relationship Id="rIdSig2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/sig_guru.png"/>`;
+        }
+
+        function buildDrawingXml(rId, docPrId) {
+          // 140px x 48px in EMUs (1px = 9525 EMU)
+          const cx = 1333500;
+          const cy = 457200;
+          return `
+            <w:r>
+              <w:drawing>
+                <wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+                  <wp:extent cx="${cx}" cy="${cy}"/>
+                  <wp:docPr id="${docPrId}" name="Signature${docPrId}"/>
+                  <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                    <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                      <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                        <pic:nvPicPr>
+                          <pic:cNvPr id="${docPrId}" name="sig${docPrId}.png"/>
+                          <pic:cNvPicPr/>
+                        </pic:nvPicPr>
+                        <pic:blipFill>
+                          <a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/>
+                          <a:stretch><a:fillRect/></a:stretch>
+                        </pic:blipFill>
+                        <pic:spPr>
+                          <a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>
+                          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                        </pic:spPr>
+                      </pic:pic>
+                    </a:graphicData>
+                  </a:graphic>
+                </wp:inline>
+              </w:drawing>
+            </w:r>
+          `;
+        }
+
+        function makeWordCell(text, bold = false, align = 'center', fill = '') {
+          const shd = fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : '';
+          return `
+            <w:tc>
+              <w:tcPr>
+                ${shd}
+                <w:tcMar>
+                  <w:top w:w="${cellPad}" w:type="dxa"/>
+                  <w:bottom w:w="${cellPad}" w:type="dxa"/>
+                  <w:left w:w="60" w:type="dxa"/>
+                  <w:right w:w="60" w:type="dxa"/>
+                </w:tcMar>
+                <w:vAlign w:val="center"/>
+              </w:tcPr>
+              <w:p>
+                <w:pPr><w:jc w:val="${align}"/><w:spacing w:before="0" w:after="0"/></w:pPr>
+                <w:r>
+                  <w:rPr>
+                    <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+                    ${bold ? '<w:b/>' : ''}
+                    <w:sz w:val="${fontSz}"/>
+                  </w:rPr>
+                  <w:t>${escapeXml(text)}</w:t>
+                </w:r>
+              </w:p>
+            </w:tc>
+          `;
+        }
+
+        const headerLabels = [
+          'No.', 'Nama Siswa',
+          ...phCols.map(c => c.label),
+          'STS', 'SAS', 'BTTQ',
+          'Jumlah', 'Rata-rata', 'Nilai Akhir', 'Predikat'
+        ];
+
+        let rowsXml = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${headerLabels.map(h => makeWordCell(h, true, 'center', 'D1FAE5')).join('')}</w:tr>`;
+
+        students.forEach(stu => {
+          const calc = calculateStudentGrades(stu);
+          const vals = [
+            stu.absen,
+            stu.nama,
+            ...phCols.map(c => (stu.phCrossed && stu.phCrossed[c.id]) ? '✕' : ((stu.ph && stu.ph[c.id] !== '' && stu.ph[c.id] !== undefined) ? stu.ph[c.id] : '-')),
+            stu.sts !== '' && stu.sts !== null ? stu.sts : '-',
+            stu.sas !== '' && stu.sas !== null ? stu.sas : '-',
+            stu.bttq !== '' && stu.bttq !== null ? stu.bttq : '-',
+            calc.jumlahNilai !== null ? calc.jumlahNilai : '-',
+            calc.rataRataNilai !== null ? calc.rataRataNilai : '-',
+            calc.nilaiAkhirRapor !== null ? calc.nilaiAkhirRapor : '-',
+            calc.nilaiAkhirRapor !== null ? calc.finalPredikat.full : '-'
+          ];
+          rowsXml += `<w:tr>${vals.map((v, i) => makeWordCell(v, i === 1 || i === vals.length - 2, i === 1 ? 'left' : 'center', i === vals.length - 2 ? 'F0FDF4' : '')).join('')}</w:tr>`;
+        });
+
+        const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+            <w:body>
+              <w:p>
+                <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr>
+                <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="26"/></w:rPr><w:t>REKAPITULASI NILAI RAPOR PENDIDIKAN AGAMA ISLAM (PAI)</w:t></w:r>
+              </w:p>
+              <w:p>
+                <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr>
+                <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="22"/></w:rPr><w:t>${escapeXml((identityData.sekolahNama || 'SEKOLAH DASAR').toUpperCase())}</w:t></w:r>
+              </w:p>
+              <w:p>
+                <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>
+                <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="20"/></w:rPr><w:t>Kelas ${activeGrade} (${escapeXml(activeRombel)}) • Semester ${escapeXml(identityData.semester)} • Tahun Pelajaran ${escapeXml(identityData.tahunPelajaran)}</w:t></w:r>
+              </w:p>
+
+              <w:tbl>
+                <w:tblPr>
+                  <w:tblW w:w="5000" w:type="pct"/>
+                  <w:tblBorders>
+                    <w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+                    <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+                    <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+                    <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+                    <w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+                    <w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+                  </w:tblBorders>
+                </w:tblPr>
+                ${rowsXml}
+              </w:tbl>
+
+              <w:p><w:pPr><w:spacing w:before="140" w:after="0"/></w:pPr></w:p>
+
+              <w:tbl>
+                <w:tblPr>
+                  <w:tblW w:w="5000" w:type="pct"/>
+                  <w:tblBorders>
+                    <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>
+                  </w:tblBorders>
+                </w:tblPr>
+                <w:tr>
+                  <w:tc>
+                    <w:tcPr><w:tcW w:w="2500" w:type="pct"/></w:tcPr>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="20"/></w:rPr><w:t>Mengetahui,</w:t></w:r></w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="20"/></w:rPr><w:t>Kepala Sekolah</w:t></w:r></w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="20" w:after="20"/></w:pPr>${hasKepsekSig ? buildDrawingXml('rIdSig1', 1) : '<w:r><w:t> </w:t></w:r>'}</w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:u w:val="single"/><w:sz w:val="20"/></w:rPr><w:t>${escapeXml(kepsekNama)}</w:t></w:r></w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="20"/></w:rPr><w:t>NIP. ${escapeXml(kepsekNip)}</w:t></w:r></w:p>
+                  </w:tc>
+                  <w:tc>
+                    <w:tcPr><w:tcW w:w="2500" w:type="pct"/></w:tcPr>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="20"/></w:rPr><w:t>${escapeXml(tempatTgl)}</w:t></w:r></w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="20"/></w:rPr><w:t>Guru Pendidikan Agama Islam</w:t></w:r></w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="20" w:after="20"/></w:pPr>${hasGuruSig ? buildDrawingXml('rIdSig2', 2) : '<w:r><w:t> </w:t></w:r>'}</w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:u w:val="single"/><w:sz w:val="20"/></w:rPr><w:t>${escapeXml(guruNama)}</w:t></w:r></w:p>
+                    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="20"/></w:rPr><w:t>NIP. ${escapeXml(guruNip)}</w:t></w:r></w:p>
+                  </w:tc>
+                </w:tr>
+              </w:tbl>
+
+              <w:sectPr>
+                <w:pgSz w:w="${wTwips}" w:h="${hTwips}"${orientAttr}/>
+                <w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567"/>
+              </w:sectPr>
+            </w:body>
+          </w:document>`;
+
+        zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+            <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+            <Default Extension="xml" ContentType="application/xml"/>
+            <Default Extension="png" ContentType="image/png"/>
+            <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+          </Types>`);
+
+        zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+            <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+          </Relationships>`);
+
+        zip.file('word/_rels/document.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+            ${relsExtra}
+          </Relationships>`);
+
+        zip.file('word/document.xml', docXml);
+
+        const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = fileName;
+        link.click();
+
+        setLoading(false);
+        openPostDownloadModal(
+          'word',
+          `Hasil Unduhan Word (.DOCX) — Kelas ${activeGrade} (${activeRombel})`,
+          `Dokumen Microsoft Word (.docx) ukuran ${dim.label} berhasil dibuat lengkap dengan tabel editable & tanda tangan digital tertanam.`,
+          [],
+          blobUrl,
+          fileName
+        );
+      } catch (err) {
+        console.error(err);
+        setLoading(false);
+        showToast('Gagal mengekspor dokumen Word (.docx).', 'error');
+      }
+    }
+
+    // --- 4) REVISI 3: UNDUH EXCEL (.XLSX) DI HALAMAN PRATINJAU ---
+    function exportToExcel() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Library SheetJS (Excel) belum termuat.', 'error');
+        return;
+      }
+      setLoading(true, 'Menyusun file Microsoft Excel (.xlsx)...');
+      try {
+        const phCols = activeClassData.phColumns;
+        const students = activeClassData.students;
+        const sig = activeClassData.signatures;
+
+        const kepsekNama = sig.kepsekNama || identityData.kepsekNama || '........................................';
+        const kepsekNip = sig.kepsekNip || identityData.kepsekNip || '..................................';
+        const guruNama = sig.guruNama || identityData.guruNama || '........................................';
+        const guruNip = sig.guruNip || identityData.guruNip || '..................................';
+        const tempatTgl = sig.tempatTanggal || `${identityData.tempat || 'Lumajang'}, ${formatIndonesianDate(identityData.tanggal)}`;
+
+        const headers = [
+          'No', 'Nama Siswa',
+          ...phCols.map(c => c.label),
+          'STS', 'SAS', 'BTTQ',
+          'Jumlah Nilai', 'Rata-rata Nilai', 'Nilai Akhir Rapor', 'Predikat'
+        ];
+        const lastColIdx = headers.length - 1;
+
+        const aoa = [
+          ['REKAPITULASI NILAI RAPOR PENDIDIKAN AGAMA ISLAM (PAI)'],
+          [(identityData.sekolahNama || 'SEKOLAH DASAR').toUpperCase()],
+          [`Kelas ${activeGrade} (${activeRombel}) • Semester ${identityData.semester} • Tahun Pelajaran ${identityData.tahunPelajaran}`],
+          [],
+          ['Nama Sekolah', `: ${identityData.sekolahNama || '-'}`, '', '', 'Semester', `: ${identityData.semester}`],
+          ['Kelas / Rombel', `: Kelas ${activeGrade} / ${activeRombel}`, '', '', 'Tahun Pelajaran', `: ${identityData.tahunPelajaran}`],
+          ['Guru PAI', `: ${guruNama}`, '', '', 'Tanggal', `: ${tempatTgl}`],
+          [],
+          headers
+        ];
+
+        students.forEach(stu => {
+          const calc = calculateStudentGrades(stu);
+          aoa.push([
+            stu.absen,
+            stu.nama,
+            ...phCols.map(c => (stu.phCrossed && stu.phCrossed[c.id]) ? 'X' : ((stu.ph && stu.ph[c.id] !== '' && stu.ph[c.id] !== undefined) ? Number(stu.ph[c.id]) : '')),
+            stu.sts !== '' && stu.sts !== null ? Number(stu.sts) : '',
+            stu.sas !== '' && stu.sas !== null ? Number(stu.sas) : '',
+            stu.bttq !== '' && stu.bttq !== null ? Number(stu.bttq) : '',
+            calc.jumlahNilai !== null ? calc.jumlahNilai : '',
+            calc.rataRataNilai !== null ? calc.rataRataNilai : '',
+            calc.nilaiAkhirRapor !== null ? calc.nilaiAkhirRapor : '',
+            calc.nilaiAkhirRapor !== null ? calc.finalPredikat.full : ''
+          ]);
+        });
+
+        // Blok Pengesahan di bawah tabel
+        aoa.push([]);
+        aoa.push([]);
+        const sigRightStart = Math.max(4, lastColIdx - 3);
+        const makeSigRow = (leftText, rightText) => {
+          const r = new Array(headers.length).fill('');
+          r[1] = leftText;
+          r[sigRightStart] = rightText;
+          return r;
+        };
+
+        aoa.push(makeSigRow('Mengetahui,', tempatTgl));
+        aoa.push(makeSigRow('Kepala Sekolah', 'Guru Pendidikan Agama Islam'));
+        aoa.push([]);
+        aoa.push([]);
+        aoa.push([]);
+        aoa.push(makeSigRow(kepsekNama, guruNama));
+        aoa.push(makeSigRow(`NIP. ${kepsekNip}`, `NIP. ${guruNip}`));
+
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+        // Merge kop judul agar rapi di tengah
+        ws['!merges'] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: lastColIdx } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: lastColIdx } },
+          { s: { r: 2, c: 0 }, e: { r: 2, c: lastColIdx } }
+        ];
+
+        ws['!cols'] = [
+          { wch: 6 },
+          { wch: 30 },
+          ...phCols.map(() => ({ wch: 8 })),
+          { wch: 8 },
+          { wch: 8 },
+          { wch: 8 },
+          { wch: 13 },
+          { wch: 15 },
+          { wch: 16 },
+          { wch: 19 }
+        ];
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, `Rapor PAI Kls ${activeGrade} ${activeRombel}`.slice(0, 31));
+
+        const fileName = `Rapor_PAI_Kelas_${activeGrade}_${activeRombel}.xlsx`;
+        const wbOut = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([wbOut], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = fileName;
+        link.click();
+
+        setLoading(false);
+        openPostDownloadModal(
+          'excel',
+          `Hasil Unduhan Excel (.XLSX) — Kelas ${activeGrade} (${activeRombel})`,
+          'File Microsoft Excel (.xlsx) berisi kop, identitas, seluruh nilai siswa, dan blok pengesahan berhasil diunduh serta dapat diedit.',
+          [],
+          blobUrl,
+          fileName
+        );
+      } catch (err) {
+        console.error(err);
+        setLoading(false);
+        showToast('Gagal mengekspor dokumen Excel (.xlsx).', 'error');
+      }
+    }
+
+    // --- 5) CETAK LANGSUNG ---
+    function printDocumentDirect() {
+      window.print();
+    }
+
+    // =========================================================================
+    // 10. BACKUP, RESTORE, CLEAR CLASS & GLOBAL RESET DATA
+    // =========================================================================
+    function backupAllData() {
+      const allData = {
+        app: 'REKAP_NILAI_RAPOR_PAI_SD',
+        exportedAt: new Date().toISOString(),
+        identity: identityData,
+        rombels: rombelMap,
+        classes: {}
+      };
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(STORAGE_KEYS.CLASS_PREFIX)) {
+          try { allData.classes[k] = JSON.parse(localStorage.getItem(k)); } catch {}
+        }
+      }
+
+      const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Backup_Rapor_PAI_SD_${new Date().toISOString().split('T')[0]}.json`;
+      link.click();
+      showToast('Cadangan (Backup) seluruh data berhasil diunduh!', 'success');
+    }
+
+    function triggerRestoreData() {
+      const inp = document.getElementById('restore-file-input');
+      inp.value = '';
+      inp.click();
+    }
+
+    function handleRestoreFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || parsed.app !== 'REKAP_NILAI_RAPOR_PAI_SD') {
+            showToast('File cadangan tidak valid atau bukan berasal dari aplikasi ini.', 'error');
+            return;
+          }
+          if (parsed.identity) {
+            localStorage.setItem(STORAGE_KEYS.IDENTITY, JSON.stringify(parsed.identity));
+            loadIdentityFromStorage();
+          }
+          if (parsed.rombels) {
+            localStorage.setItem(STORAGE_KEYS.ROMBELS, JSON.stringify(parsed.rombels));
+            loadRombelsFromStorage();
+          }
+          if (parsed.classes) {
+            Object.keys(parsed.classes).forEach(k => localStorage.setItem(k, JSON.stringify(parsed.classes[k])));
+          }
+          renderClassesGrid();
+          if (currentPage === 'gradebook') loadClassData(activeGrade, activeRombel);
+          showToast('Pemulihan (Restore) data berhasil dilakukan!', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal memulihkan file JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmClearClassData() {
+      openConfirmModal(
+        'Hapus Data Kelas Ini?',
+        `Semua data siswa dan nilai pada Kelas ${activeGrade} Rombel ${activeRombel} akan dihapus permanen. Lanjutkan?`,
+        () => {
+          localStorage.removeItem(getClassStorageKey(activeGrade, activeRombel));
+          loadClassData(activeGrade, activeRombel);
+          renderClassesGrid();
+          showToast(`Data Kelas ${activeGrade} (${activeRombel}) berhasil dikosongkan.`, 'info');
+        }
+      );
+    }
+
+    let pendingConfirmAction = null;
+
+    function openConfirmModal(title, text, onYesCallback) {
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-text').textContent = text;
+      pendingConfirmAction = onYesCallback;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmAction = null;
+    }
+
+    document.getElementById('confirm-modal-yes').addEventListener('click', () => {
+      const cb = pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+
+    function confirmGlobalReset() {
+      openConfirmModal(
+        'Reset Seluruh Data Aplikasi?',
+        'Jika Anda memilih "Ya", seluruh data identitas, kelas, rombel, siswa, nilai, dan tanda tangan akan dihapus semuanya dan memulai dari awal. Jika memilih "Tidak", data tetap tersimpan.',
+        () => {
+          const keysToRemove = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k === STORAGE_KEYS.IDENTITY || k === STORAGE_KEYS.ROMBELS || k.startsWith(STORAGE_KEYS.CLASS_PREFIX))) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(k => localStorage.removeItem(k));
+
+          identityData = {
+            guruNama: '',
+            guruNip: '',
+            sekolahNama: '',
+            kepsekNama: '',
+            kepsekNip: '',
+            tempat: 'Lumajang',
+            tanggal: new Date().toISOString().split('T')[0],
+            semester: 'I (Ganjil)',
+            tahunPelajaran: '2025/2026'
+          };
+          rombelMap = JSON.parse(JSON.stringify(DEFAULT_ROMBELS));
+          populateIdentityForm();
+          renderClassesGrid();
+
+          goToHomeLocked();
+          showToast('Seluruh data telah direset. Aplikasi dimulai dari awal.', 'info');
+        }
+      );
+    }
+
+    function confirmExitApp() {
+      openConfirmModal(
+        'Keluar dari Aplikasi?',
+        'Apakah Anda ingin keluar dari Aplikasi Rekap Nilai Rapor PAI Kelas 1–6? Data Anda tetap tersimpan aman di perangkat.',
+        () => {
+          isAuthenticated = false;
+          document.getElementById('exit-screen').classList.remove('hidden');
+        }
+      );
+    }
+
+    function reopenAppFromExit() {
+      document.getElementById('exit-screen').classList.add('hidden');
+      goToHomeLocked();
+    }
+  </script>
+</body>
+</html>
